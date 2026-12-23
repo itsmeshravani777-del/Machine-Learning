@@ -1,4396 +1,2646 @@
+# Unsupervised Learning and Ensemble Learning
 
-# Introduction to Classification in Machine Learning
+## 1. Introduction to Unsupervised Learning
 
-## 1. Introduction to Classification
+### 1.1 What is Unsupervised Learning?
 
-Classification is a supervised Machine Learning technique used to predict the category or class label of a given input based on previously learned data.
+Unsupervised Learning is a type of Machine Learning in which a model learns patterns, structures, and relationships from data without using predefined output labels.
 
-In classification, the model is trained using a labelled dataset containing input features and their corresponding class labels. After training, it predicts the class of new, unseen data.
-
-Unlike regression, which predicts continuous numerical values, classification predicts discrete categories.
-
-**Examples:**
-- Email classification: Spam or Not Spam.
-- Student performance: Pass or Fail.
-- Banking: Fraudulent or Genuine.
-- Image recognition: Cat, Dog or Bird.
-- Customer analysis: Low, Medium or High Risk.
-
-### 1.1 Basic Terminology in Classification
-
-- **Class:** A category or group into which data is classified.
-- **Label:** The actual category assigned to a training example.
-- **Feature:** An input variable used by the classification model.
-- **Training Dataset:** Labelled data used to train the model.
-- **Testing Dataset:** Data used to evaluate the trained model.
-- **Classifier:** A Machine Learning algorithm that learns patterns and predicts class labels.
-- **Prediction:** The class assigned by the trained model to new data.
-
-### 1.2 Working of Classification
-
-Classification generally follows these steps:
-
-1. **Data Collection:** Collect a dataset containing input features and class labels.
-2. **Data Preprocessing:** Handle missing values, duplicate records and inconsistent data.
-3. **Feature Selection:** Select relevant input features for classification.
-4. **Data Splitting:** Divide the dataset into training and testing sets.
-5. **Model Training:** Train a classification algorithm using labelled training data.
-6. **Prediction:** Use the trained model to predict class labels for new data.
-7. **Model Evaluation:** Measure performance using suitable classification metrics.
-
-**Example: Email Spam Classification**
-
-| Email Content Features | Actual Class |
-|---|---|
-| Contains suspicious links | Spam |
-| Contains promotional offers | Spam |
-| Contains normal work-related messages | Not Spam |
-| Contains personal communication | Not Spam |
-
-The model learns patterns from these examples and uses them to classify new emails.
-
----
-
-## 2. Need for Classification
-
-Classification is required when the objective is to assign data to predefined categories or classes. It helps organizations and applications make automated decisions based on patterns learned from historical data.
-
-### 2.1 Importance of Classification
-
-1. **Automated Decision Making:** Classification automates decisions such as approving or rejecting applications.
-2. **Pattern Recognition:** It identifies patterns in data and assigns appropriate categories.
-3. **Fraud Detection:** It helps identify suspicious financial transactions.
-4. **Medical Assistance:** It can classify medical images or test-related data into predefined categories to support medical analysis.
-5. **Email Filtering:** It separates spam emails from legitimate emails.
-6. **Customer Segmentation:** It helps classify customers into groups based on their characteristics.
-7. **Image Recognition:** It identifies objects and categories in images.
-8. **Risk Prediction:** It helps classify applications or transactions into different risk categories.
-
-### 2.2 Real-World Applications of Classification
-
-| Application | Classification Categories |
-|---|---|
-| Email Filtering | Spam / Not Spam |
-| Medical Analysis | Disease / No Disease |
-| Banking | Fraudulent / Genuine |
-| Education | Pass / Fail |
-| Image Recognition | Cat / Dog / Bird |
-| Customer Analysis | Low / Medium / High Risk |
-| Sentiment Analysis | Positive / Negative / Neutral |
-| Weather Prediction | Rainy / Sunny / Cloudy |
-
-### 2.3 Classification vs Regression
-
-Both classification and regression are supervised Machine Learning techniques, but they solve different types of prediction problems.
-
-| Feature | Classification | Regression |
-|---|---|---|
-| Purpose | Predicts categories | Predicts numerical values |
-| Output | Discrete class labels | Continuous values |
-| Example | Spam or Not Spam | House price prediction |
-| Algorithms | Logistic Regression, Decision Tree, SVM | Linear Regression, Ridge, Lasso |
-| Evaluation | Accuracy, Precision, Recall, F1-score | MSE, MAE, RMSE, R-squared |
-
-**Key Difference:** Classification predicts which category an observation belongs to, whereas regression predicts a numerical quantity.
-
----
-
-## 3. Types of Classification
-
-Classification problems are commonly divided into two main types based on the number of possible output classes:
-
-1. Binary Classification
-2. Multiclass Classification
-
-### 3.1 Binary Classification
-
-Binary Classification is a type of classification problem in which the model predicts one of exactly two possible classes.
-
-Each input belongs to one of two mutually exclusive categories.
-
-**Examples:**
-- Spam or Not Spam
-- Pass or Fail
-- Fraudulent or Genuine
-- Disease or No Disease
-- Approved or Rejected
-
-**Working:**
-
-1. Collect labelled data containing two possible classes.
-2. Preprocess the dataset and select relevant features.
-3. Train a classification model using the labelled data.
-4. The model learns patterns that distinguish the two classes.
-5. Predict one of the two classes for new input data.
-6. Evaluate the model using suitable classification metrics.
+In supervised learning, the model is trained using input data along with their correct outputs. However, in unsupervised learning, only input data is provided. The algorithm independently discovers hidden patterns and groups within the dataset.
 
 **Example:**
 
-A bank wants to identify whether a transaction is fraudulent.
+Consider an online shopping platform containing customer information such as:
 
-| Transaction ID | Amount | Location Change | Class |
-|---|---:|---|---|
-| T101 | 500 | No | Genuine |
-| T102 | 50000 | Yes | Fraud |
-| T103 | 1200 | No | Genuine |
-| T104 | 75000 | Yes | Fraud |
+- Age
+- Annual income
+- Purchase frequency
+- Total spending
 
-The trained model learns from these examples and predicts whether a new transaction is fraudulent or genuine.
+The dataset does not contain predefined customer categories. An unsupervised learning algorithm can analyze these features and automatically group customers with similar purchasing behaviour.
 
-**Common Binary Classification Algorithms:**
-- Logistic Regression
-- Decision Tree Classifier
-- Random Forest Classifier
-- Support Vector Machine (SVM)
-- K-Nearest Neighbors (KNN)
-- Naive Bayes
+These groups may represent:
 
-**Advantages:**
-- Simple to understand and implement.
-- Suitable for yes/no decision problems.
-- Can be evaluated using several performance metrics.
+- High-value customers
+- Regular customers
+- Occasional customers
+- Low-spending customers
 
-**Limitations:**
-- Limited to two output classes in its basic form.
-- Imbalanced datasets may produce misleading accuracy.
-- Incorrect predictions can have serious consequences in high-risk applications.
+### 1.2 Characteristics of Unsupervised Learning
 
-### 3.2 Multiclass Classification
+1. **Unlabelled Data:** The dataset does not contain predefined output labels.
+2. **Pattern Discovery:** Identifies hidden structures and relationships.
+3. **Automatic Grouping:** Groups similar observations based on their characteristics.
+4. **Exploratory Analysis:** Helps understand large and complex datasets.
+5. **No Direct Target Prediction:** The primary objective is to discover patterns rather than predict a known output.
 
-Multiclass Classification is a type of classification problem in which the model predicts one class from three or more possible classes.
+### 1.3 Difference Between Supervised, Unsupervised and Reinforcement Learning
 
-Each input is assigned to one of the available categories.
+| Feature | Supervised Learning | Unsupervised Learning | Reinforcement Learning |
+|---|---|---|---|
+| Training Data | Labelled | Unlabelled | Interaction-based |
+| Output | Known target | Hidden patterns or groups | Actions and rewards |
+| Main Objective | Predict output | Discover structure | Maximize reward |
+| Feedback | Correct answers | No direct feedback | Rewards or penalties |
+| Examples | Classification, Regression | Clustering, Association | Game-playing, Robotics |
 
-**Examples:**
-- Classifying fruits as Apple, Banana or Orange.
-- Identifying handwritten digits from 0 to 9.
-- Classifying news articles as Sports, Politics, Business or Technology.
-- Identifying animals as Cat, Dog, Bird or Horse.
+### 1.4 Need for Unsupervised Learning
 
-**Working:**
+Unsupervised learning is useful when labelled data is unavailable, expensive, or difficult to obtain.
 
-1. Collect a labelled dataset containing three or more classes.
-2. Preprocess the data and select relevant features.
-3. Train a classification algorithm using all available classes.
-4. The model learns the patterns associated with each class.
-5. Predict the most suitable class for new input data.
-6. Evaluate the model using multiclass evaluation metrics.
+**Major reasons:**
 
-**Example: Fruit Classification**
+1. **Discover Hidden Patterns:** Identifies relationships that may not be obvious through manual analysis.
+2. **Customer Segmentation:** Divides customers into groups according to their behaviour and preferences.
+3. **Data Exploration:** Helps understand the structure and distribution of large datasets.
+4. **Anomaly Detection:** Helps identify unusual observations that differ from normal patterns.
+5. **Data Compression:** Helps reduce complexity by grouping similar observations or identifying compact representations.
+6. **Feature Learning:** Can discover useful patterns that support further Machine Learning tasks.
 
-| Fruit Features | Predicted Class |
-|---|---|
-| Red colour, round shape | Apple |
-| Yellow colour, elongated shape | Banana |
-| Orange colour, round shape | Orange |
-| Green colour, round shape | Apple |
+### 1.5 Basic Concepts Used in Clustering
 
-The model learns the relationship between fruit features and their corresponding categories.
+Before understanding clustering algorithms, it is important to understand the following terms:
 
-**Common Multiclass Classification Algorithms:**
-- Decision Tree Classifier
-- Random Forest Classifier
-- K-Nearest Neighbors (KNN)
-- Naive Bayes
-- Support Vector Machine (SVM) with suitable multiclass handling
-- Logistic Regression with multinomial classification
+**1. Cluster:** A collection of data points that are more similar to one another than to points in other groups.
 
-**Advantages:**
-- Handles problems involving multiple categories.
-- Useful for image, text and object classification.
-- Supports automated categorization of complex data.
+**2. Similarity:** A measure of how closely two data points resemble each other.
 
-**Limitations:**
-- More complex than binary classification.
-- Requires sufficient training examples for each class.
-- Some algorithms require additional strategies to handle multiple classes.
+**3. Distance Metric:** A mathematical method used to calculate the distance between two data points.
 
----
+Common distance measures include:
 
-## 4. Binary vs Multiclass Classification
+- Euclidean Distance
+- Manhattan Distance
+- Minkowski Distance
+- Cosine Distance
 
-Binary and Multiclass Classification are two important types of supervised classification. The main difference is the number of possible output categories.
+**Euclidean Distance Formula:**
 
-### 4.1 Comparison
-
-| Feature | Binary Classification | Multiclass Classification |
-|---|---|---|
-| Number of classes | Exactly 2 | 3 or more |
-| Output | One of two categories | One of multiple categories |
-| Complexity | Generally simpler | Generally more complex |
-| Example | Pass / Fail | Grade A / B / C / D |
-| Decision | Between two classes | Among multiple classes |
-| Evaluation | Binary confusion matrix and metrics | Multiclass confusion matrix and metrics |
-| Algorithms | Logistic Regression, SVM, Naive Bayes | Decision Tree, Random Forest, Multinomial Logistic Regression |
-
-### 4.2 Example Comparison
-
-**Binary Classification:**
-
-A system predicts whether a student passes or fails.
-
-Possible outputs:
-- Pass
-- Fail
-
-**Multiclass Classification:**
-
-A system predicts the grade obtained by a student.
-
-Possible outputs:
-- Grade A
-- Grade B
-- Grade C
-- Grade D
-
-### 4.3 Key Difference
-
-Binary Classification is suitable when a problem has only two possible output categories. Multiclass Classification is suitable when a problem involves three or more possible categories.
-
-Both techniques learn from labelled data and predict the most appropriate class for unseen observations.
-
----
-
-## 5. Balanced and Imbalanced Classification Problems
-
-Classification datasets can also be categorized based on how the observations are distributed among different classes.
-
-The distribution of classes is important because it can affect how well a classification model learns and predicts.
-
-### 5.1 Balanced Classification Problem
-
-A Balanced Classification Problem occurs when the number of observations in each class is approximately equal.
-
-In a balanced dataset, all classes have a similar number of training examples.
-
-**Example:**
-
-Consider a dataset containing 1,000 customer records.
-
-| Class | Number of Records | Percentage |
-|---|---:|---:|
-| Purchased | 500 | 50% |
-| Not Purchased | 500 | 50% |
-| Total | 1,000 | 100% |
-
-Both classes contain the same number of observations. Therefore, the dataset is balanced.
-
-**Characteristics:**
-- Classes have approximately equal representation.
-- The model receives sufficient examples from each class.
-- Accuracy can be a useful evaluation metric, along with other metrics.
-- Training is generally less affected by class distribution.
-
-**Advantages:**
-- Reduces the risk of ignoring a minority class during training.
-- Makes class-wise performance comparisons easier.
-- Provides relatively equal representation of different categories.
-
-**Limitations:**
-- A balanced dataset does not guarantee high model accuracy.
-- Other problems, such as noisy data and irrelevant features, can still affect performance.
-
-### 5.2 Imbalanced Classification Problem
-
-An Imbalanced Classification Problem occurs when one class contains significantly more observations than another class.
-
-The class with more observations is called the majority class, while the class with fewer observations is called the minority class.
-
-**Example:**
-
-Consider a banking dataset containing 1,000 transactions.
-
-| Class | Number of Records | Percentage |
-|---|---:|---:|
-| Genuine Transactions | 950 | 95% |
-| Fraudulent Transactions | 50 | 5% |
-| Total | 1,000 | 100% |
-
-In this dataset, genuine transactions form the majority class, while fraudulent transactions form the minority class.
-
-**Characteristics:**
-- One class has significantly more observations than another.
-- The model may become biased toward the majority class.
-- Minority-class predictions may be poor.
-- Accuracy alone may give a misleading picture of performance.
-
-**Example of the Accuracy Problem:**
-
-Suppose a fraud detection model predicts every transaction as genuine.
-
-For a dataset containing 950 genuine and 50 fraudulent transactions:
+For two points \(A(x_1,y_1)\) and \(B(x_2,y_2)\):
 
 \[
-Accuracy = \frac{950}{1000}\times100 = 95\%
+d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
 \]
 
-Although the model achieves 95% accuracy, it fails to identify every fraudulent transaction.
+**4. Centroid:** The average position of all data points belonging to a cluster.
 
-This shows why accuracy alone is not sufficient for evaluating imbalanced classification problems.
+**5. Medoid:** An actual data point selected as the representative centre of a cluster.
 
-### 5.3 Techniques to Handle Imbalanced Classification
+**6. Outlier:** A data point that is significantly different from the majority of observations.
 
-Several techniques can be used to improve classification performance when classes are imbalanced.
+**7. Intra-Cluster Distance:** Measures the distance between data points within the same cluster. Smaller values generally indicate more compact clusters.
 
-**1. Oversampling**
-
-Oversampling increases the number of minority-class examples in the training dataset.
-
-It can be performed by duplicating existing minority-class observations or generating synthetic observations.
-
-**Example:**
-
-Increasing the number of fraudulent transaction records from 50 to 500.
-
-**Advantages:**
-- Improves minority-class representation.
-- Helps the model learn patterns from the minority class.
-
-**Limitations:**
-- Simple duplication may cause overfitting.
-- Synthetic data must be generated carefully.
-
-**2. Undersampling**
-
-Undersampling reduces the number of majority-class observations to make the class distribution more balanced.
-
-**Example:**
-
-Reducing genuine transaction records from 950 to 500 while keeping 50 fraudulent records.
-
-**Advantages:**
-- Reduces dataset size.
-- Can decrease training time.
-- Improves the relative representation of minority classes.
-
-**Limitations:**
-- Useful information may be lost.
-- Removing too many majority-class examples can reduce model performance.
-
-**3. SMOTE (Synthetic Minority Over-sampling Technique)**
-
-SMOTE is an oversampling technique that generates synthetic minority-class examples using existing minority-class observations and their nearest neighbours.
-
-Instead of simply copying existing examples, it creates new synthetic observations.
-
-**Working:**
-1. Select a minority-class observation.
-2. Identify its nearest minority-class neighbours.
-3. Select one of the neighbours.
-4. Generate a new observation between the selected points.
-5. Repeat until the desired class distribution is achieved.
-
-**Advantages:**
-- Creates new synthetic observations.
-- Reduces dependence on simple duplication.
-- Can improve minority-class learning.
-
-**Limitations:**
-- May generate overlapping or unrealistic observations.
-- Can increase noise when minority classes are not well separated.
-
-**4. Class Weighting**
-
-Class weighting assigns higher importance or penalty to errors involving minority-class observations during model training.
-
-This encourages the model to pay more attention to underrepresented classes.
-
-**Advantages:**
-- Does not require generating additional observations.
-- Can improve minority-class prediction.
-- Supported by many classification algorithms.
-
-**Limitations:**
-- Requires suitable selection of class weights.
-- Excessive weighting can increase false positives.
-
-### 5.4 Balanced vs Imbalanced Classification
-
-| Feature | Balanced Classification | Imbalanced Classification |
-|---|---|---|
-| Class distribution | Approximately equal | Unequal |
-| Data representation | Similar number of examples per class | Majority and minority classes |
-| Model behaviour | Less affected by class frequency | May favour majority class |
-| Accuracy | Often useful | Can be misleading |
-| Common techniques | Standard training | Oversampling, undersampling, SMOTE, class weighting |
-| Example | 500 positive and 500 negative | 950 genuine and 50 fraudulent |
-
-### 5.5 Evaluation Metrics for Imbalanced Classification
-
-For imbalanced datasets, evaluation should consider how well the model identifies each class rather than relying only on overall accuracy.
-
-Important metrics include:
-
-- **Precision:** Measures how many observations predicted as positive are actually positive.
-- **Recall:** Measures how many actual positive observations are correctly identified.
-- **F1-Score:** Harmonic mean of precision and recall.
-- **Confusion Matrix:** Shows correct and incorrect predictions for each class.
-- **Balanced Accuracy:** Calculates the average recall across classes, giving each class equal importance.
-
-These metrics help identify whether a model is performing well on both majority and minority classes.
+**8. Inter-Cluster Distance:** Measures the separation between different clusters. Larger values generally indicate better-separated clusters.
 
 ---
 
-## 6. Summary
+## 2. Introduction to Clustering
 
-Classification is a supervised Machine Learning technique used to predict discrete categories or class labels. It is widely used in applications such as spam detection, fraud identification, image recognition and medical data analysis.
+### 2.1 What is Clustering?
 
-The two main types of classification are Binary Classification and Multiclass Classification. Binary Classification predicts one of two possible classes, whereas Multiclass Classification predicts one of three or more classes.
+Clustering is an unsupervised learning technique that divides a dataset into groups called clusters based on similarities between data points.
 
-Classification datasets can also be balanced or imbalanced depending on the distribution of observations among classes. Imbalanced datasets require special handling techniques such as oversampling, undersampling, SMOTE and class weighting.
+Data points belonging to the same cluster have similar characteristics, whereas points belonging to different clusters are comparatively dissimilar.
 
+The main objective is to achieve:
 
-7. Binary Classification
+- High similarity within the same cluster.
+- Low similarity between different clusters.
+- Compact and meaningful groups.
 
-Binary Classification is a type of supervised learning in which a machine learning model classifies input data into one of two possible classes or categories.
+**Example:**
 
-The two classes are generally represented using labels such as:
+A college wants to group students according to their academic performance.
 
-0 and 1
+The clustering algorithm may automatically identify:
 
-Yes and No
+- Cluster 1: Students with consistently high marks.
+- Cluster 2: Students with average performance.
+- Cluster 3: Students requiring additional academic support.
 
-True and False
+No predefined student categories are required during training.
 
-Positive and Negative
+### 2.2 Need for Clustering
 
-A binary classification model learns patterns from labelled training data and uses those patterns to predict the class of new, unseen data.
+Clustering is required for:
 
-7.1 Examples of Binary Classification
+1. **Customer Segmentation:** Grouping customers based on purchasing habits.
+2. **Document Organization:** Grouping similar documents and articles.
+3. **Image Segmentation:** Dividing an image into meaningful regions.
+4. **Market Research:** Identifying groups of customers with similar preferences.
+5. **Anomaly Analysis:** Identifying unusual observations.
+6. **Biological Research:** Grouping organisms or genes based on similarities.
+7. **Recommendation Systems:** Discovering groups of users with similar interests.
 
-Binary classification is used in many real-world applications:
+### 2.3 Types of Clustering
 
-Application
+Clustering algorithms can be classified into different categories based on how they form clusters.
 
-Class 0
+| Clustering Type | Description | Algorithms |
+|---|---|---|
+| Partitioning-Based | Divides data into a fixed number of clusters | K-Means, K-Medoids |
+| Hierarchical | Creates a tree-like structure of clusters | Agglomerative, Divisive |
+| Density-Based | Groups closely packed data points | DBSCAN |
+| Distribution-Based | Assumes data is generated from probability distributions | Gaussian Mixture Model |
+| Grid-Based | Divides the data space into grid cells | STING, CLIQUE |
 
-Class 1
+The major clustering techniques covered in this section are hierarchical, partitioning, density-based and distribution-based clustering.
 
-Email filtering
+---
 
-Not Spam
+## 3. Hierarchical Clustering
 
-Spam
+### 3.1 Introduction
 
-Medical diagnosis
+Hierarchical Clustering is an unsupervised learning technique that creates a hierarchy of clusters.
 
-Healthy
+Instead of directly dividing the dataset into a fixed number of clusters, it builds a tree-like structure showing how individual data points or groups are connected.
 
-Disease
+This structure is called a **Dendrogram**.
 
-Banking
+Hierarchical clustering is mainly divided into two methods:
 
-Genuine Transaction
+1. Agglomerative Clustering
+2. Divisive Clustering
 
-Fraudulent Transaction
+### 3.2 Agglomerative Clustering
 
-Customer prediction
+Agglomerative Clustering is a bottom-up hierarchical clustering technique.
 
-Will Not Leave
+Initially, every data point is treated as an individual cluster. The algorithm repeatedly combines the two closest clusters until all points form one cluster or the required number of clusters is obtained.
 
-Will Leave
+**Working Steps:**
 
-Loan approval
+1. Consider each data point as a separate cluster.
+2. Calculate the distance between all clusters.
+3. Identify the two closest clusters.
+4. Merge these clusters into one cluster.
+5. Recalculate the distances between the newly formed cluster and the remaining clusters.
+6. Repeat the process until the stopping condition is satisfied.
+7. Use the dendrogram to select the required number of clusters.
 
-Rejected
+**Example:**
 
-Approved
+Consider five data points: A, B, C, D and E.
 
-Image recognition
+Initially:
 
-No Cat
+- Cluster 1 = A
+- Cluster 2 = B
+- Cluster 3 = C
+- Cluster 4 = D
+- Cluster 5 = E
 
-Cat
+If A and B are closest, they are merged into one cluster.
 
-For example, an email classification system analyses the content and characteristics of an incoming email and predicts whether it belongs to the Spam or Not Spam category.
+The process continues until larger groups are formed.
 
-7.2 Working of Binary Classification
+**Linkage Methods**
 
-A binary classification model generally works through the following steps:
+Linkage determines how the distance between two clusters is calculated.
 
-Data Collection: Collect labelled data containing input features and their corresponding class labels.
+**1. Single Linkage**
 
-Data Preprocessing: Handle missing values, remove inconsistencies, encode categorical variables, and scale features when required.
+Calculates the minimum distance between any two points belonging to different clusters.
 
-Feature Selection: Identify useful features that help distinguish between the two classes.
+\[
+D(A,B)=\min_{a\in A,b\in B}d(a,b)
+\]
 
-Model Training: Train the classification algorithm using labelled training data.
+- Can create long and irregular clusters.
+- May suffer from the chaining effect.
 
-Prediction: Use the trained model to predict the class of new input data.
+**2. Complete Linkage**
 
-Evaluation: Measure model performance using metrics such as accuracy, precision, recall, and F1-score.
+Calculates the maximum distance between any two points belonging to different clusters.
 
-Example:
+\[
+D(A,B)=\max_{a\in A,b\in B}d(a,b)
+\]
 
-Consider a model that predicts whether a student will pass or fail based on study hours.
+- Usually produces compact clusters.
+- Can be affected by outliers.
 
-Study Hours
+**3. Average Linkage**
 
-Result
+Calculates the average distance between all pairs of points from two different clusters.
 
-1
+\[
+D(A,B)=\frac{1}{|A||B|}
+\sum_{a\in A}\sum_{b\in B}d(a,b)
+\]
 
-Fail
+- Provides a balance between single and complete linkage.
 
-2
+**4. Ward's Linkage**
 
-Fail
+Merges clusters that produce the smallest increase in within-cluster variance.
 
-4
+- Generally produces compact clusters.
+- Commonly used with Euclidean distance.
 
-Pass
+### 3.3 Divisive Clustering
 
-5
+Divisive Clustering is a top-down hierarchical clustering technique.
 
-Pass
+Initially, all data points belong to one large cluster. The algorithm repeatedly divides the cluster into smaller clusters until the required number of groups is obtained or every data point becomes a separate cluster.
 
-6
+**Working Steps:**
 
-Pass
+1. Consider the entire dataset as one cluster.
+2. Identify the most appropriate cluster to divide.
+3. Split the selected cluster into smaller clusters.
+4. Evaluate the resulting groups.
+5. Continue dividing until the stopping condition is reached.
 
-The model learns the relationship between study hours and the result. For a new student who studies for 4.5 hours, it predicts either Pass or Fail based on the learned patterns.
+**Example:**
 
-8. Linear Classification Model
+Suppose a company has 100 employees.
 
-A Linear Classification Model is a supervised machine learning model that uses a linear equation to separate data points belonging to different classes.
+Initially, all employees belong to one cluster. The algorithm may divide them into technical and non-technical employees. These groups can then be divided further according to departments or responsibilities.
 
-It creates a linear decision boundary to distinguish between two or more categories.
+### 3.4 Dendrogram
 
-In binary classification, the model calculates a weighted combination of input features and uses it to determine the predicted class.
+A Dendrogram is a tree-like diagram used to represent the merging or splitting process in hierarchical clustering.
 
-8.1 Mathematical Representation
+It displays:
 
-The general linear classification function is:
+- Individual data points.
+- The order in which clusters are combined.
+- The distance at which clusters are merged.
+- Possible cluster groupings.
 
-z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b
+A horizontal cut across the dendrogram determines the number of clusters.
 
-Where:
+**Advantages of Hierarchical Clustering**
 
-x₁, x₂, ..., xₙ: Input features.
+1. Does not require the number of clusters to be specified initially.
+2. Provides a visual representation through dendrograms.
+3. Helps understand relationships between data points.
+4. Supports different distance and linkage methods.
+5. Useful for exploratory data analysis.
 
-w₁, w₂, ..., wₙ: Weights assigned to the input features.
+**Limitations of Hierarchical Clustering**
 
-b: Bias or intercept.
+1. Computationally expensive for large datasets.
+2. Sensitive to noise and outliers.
+3. Early merging or splitting decisions generally cannot be reversed.
+4. Results depend on the selected distance and linkage method.
+5. Selecting the appropriate number of clusters may require interpretation.
 
-z: Linear score calculated by the model.
+### 3.5 Agglomerative Clustering Using Python
 
-The model uses this score to determine the predicted class.
-
-For binary classification, a threshold-based decision rule can be written as:
-
-If z ≥ 0, predict Class 1.
-
-If z < 0, predict Class 0.
-
-The exact threshold depends on the model and its decision function.
-
-8.2 Sigmoid Function in Logistic Regression
-
-Logistic Regression is a commonly used linear classification algorithm for binary classification.
-
-It applies the sigmoid function to convert the linear score into a probability between 0 and 1.
-
-Sigmoid Function:
-
-P(Y = 1 | X) = 1 / (1 + e⁻ᶻ)
-
-Where:
-
-P(Y = 1 | X): Probability that the input belongs to Class 1.
-
-e: Mathematical constant approximately equal to 2.718.
-
-z: Linear combination of input features.
-
-The predicted probability is compared with a classification threshold, commonly 0.5.
-
-If probability ≥ 0.5, predict Class 1.
-
-If probability < 0.5, predict Class 0.
-
-Example:
-
-Suppose a model predicts the probability that an email is spam as 0.85.
-
-Since 0.85 is greater than 0.5, the model classifies the email as Spam.
-
-If the predicted probability is 0.20, the email is classified as Not Spam.
-
-The threshold can be adjusted depending on the application and the cost of different types of prediction errors.
-
-8.3 Characteristics of Linear Classification Models
-
-Linear Relationship: Uses a linear combination of input features to make predictions.
-
-Decision Boundary: Separates different classes using a line, plane, or hyperplane.
-
-Feature Weights: Assigns weights to input features based on their contribution to the prediction.
-
-Computational Efficiency: Linear models are generally faster to train and predict with than many complex models.
-
-Interpretability: Models such as Logistic Regression provide coefficients that help understand feature influence.
-
-Binary Prediction: Commonly used to distinguish between two classes.
-
-8.4 Advantages of Linear Classification
-
-Easy to understand and implement.
-
-Computationally efficient.
-
-Works well when classes are approximately linearly separable.
-
-Suitable for high-dimensional datasets.
-
-Logistic Regression provides probability estimates.
-
-Useful as a baseline model for classification problems.
-
-8.5 Limitations of Linear Classification
-
-May not perform well when the relationship between features and classes is highly nonlinear.
-
-Performance can be affected by irrelevant or highly correlated features.
-
-Complex patterns may require feature transformations or nonlinear models.
-
-The quality of predictions depends on the training data and feature selection.
-
-9. Decision Boundary
-
-A Decision Boundary is a line, curve, or surface that separates different classes in a classification problem.
-
-It represents the region where a classification model changes its prediction from one class to another.
-
-In binary classification, the decision boundary separates Class 0 from Class 1.
-
-9.1 Mathematical Representation of Decision Boundary
-
-For a linear classification model, the decision boundary is represented by:
-
-w₁x₁ + w₂x₂ + b = 0
-
-Where:
-
-x₁ and x₂ are input features.
-
-w₁ and w₂ are feature weights.
-
-b is the bias or intercept.
-
-The equation represents the points where the model is exactly at its classification boundary.
-
-For two input features, the decision boundary is a straight line.
-
-For three input features, it becomes a plane.
-
-For higher-dimensional data, it is called a hyperplane.
-
-9.2 Types of Decision Boundaries
-
-1. Linear Decision Boundary
-
-A linear decision boundary separates classes using a straight line in two-dimensional space or a hyperplane in higher-dimensional space.
-
-Example: Separating students into Pass and Fail categories based on study hours and attendance when the classes can be separated approximately by a straight line.
-
-2. Nonlinear Decision Boundary
-
-A nonlinear decision boundary separates classes using a curved or more complex boundary.
-
-It is useful when the data cannot be separated effectively using a straight line.
-
-Examples of algorithms that can create nonlinear decision boundaries include:
-
-Decision Trees
-
-Kernel Support Vector Machines
-
-Neural Networks
-
-9.3 Working of a Decision Boundary
-
-The model receives input features from the dataset.
-
-It calculates a score or probability for each input.
-
-The model compares the score with its decision threshold.
-
-Inputs on one side of the boundary are assigned to Class 0.
-
-Inputs on the other side are assigned to Class 1.
-
-Points exactly on the boundary represent the model's classification threshold.
-
-9.4 Example of a Decision Boundary
-
-Consider a dataset containing students' study hours and attendance percentages.
-
-The model uses these two features to classify students as Pass or Fail.
-
-Students located on one side of the boundary may be classified as Pass.
-
-Students located on the other side may be classified as Fail.
-
-A new student's study hours and attendance are evaluated to determine which side of the boundary they belong to.
-
-9.5 Importance of Decision Boundaries
-
-Helps understand how a classification model separates different classes.
-
-Provides a visual representation of classification behaviour.
-
-Helps identify overlapping regions between classes.
-
-Makes it easier to compare different classification algorithms.
-
-Helps understand how changes in model parameters affect predictions.
-
-10. Performance Evaluation in Classification
-
-Performance Evaluation is the process of measuring how effectively a classification model predicts the correct class labels.
-
-After training a model, it is important to evaluate its predictions using appropriate performance metrics.
-
-A model may achieve high accuracy but still perform poorly on a particular class. Therefore, multiple evaluation metrics are used to understand its performance more effectively.
-
-The major performance evaluation techniques include:
-
-Confusion Matrix
-
-Accuracy
-
-Precision
-
-Recall
-
-F1-Score
-
-11. Confusion Matrix
-
-A Confusion Matrix is a table used to evaluate the performance of a classification model by comparing actual class labels with predicted class labels.
-
-It shows the number of correct and incorrect predictions made by the model.
-
-For binary classification, the confusion matrix contains four important values:
-
-True Positive (TP)
-
-True Negative (TN)
-
-False Positive (FP)
-
-False Negative (FN)
-
-11.1 Structure of Confusion Matrix
-
-Actual / Predicted
-
-Predicted Positive
-
-Predicted Negative
-
-Actual Positive
-
-True Positive (TP)
-
-False Negative (FN)
-
-Actual Negative
-
-False Positive (FP)
-
-True Negative (TN)
-
-11.2 Components of Confusion Matrix
-
-1. True Positive (TP)
-
-True Positive represents the number of positive cases correctly predicted as positive.
-
-Example: An email that is actually Spam and is correctly classified as Spam.
-
-2. True Negative (TN)
-
-True Negative represents the number of negative cases correctly predicted as negative.
-
-Example: An email that is actually Not Spam and is correctly classified as Not Spam.
-
-3. False Positive (FP)
-
-False Positive represents the number of negative cases incorrectly predicted as positive.
-
-It is also called a Type I Error.
-
-Example: A genuine email is incorrectly classified as Spam.
-
-4. False Negative (FN)
-
-False Negative represents the number of positive cases incorrectly predicted as negative.
-
-It is also called a Type II Error.
-
-Example: A Spam email is incorrectly classified as Not Spam.
-
-11.3 Example of Confusion Matrix
-
-Consider a binary classification model used to detect fraudulent transactions.
-
-Suppose the model evaluates 100 transactions and produces the following results:
-
-Actual / Predicted
-
-Fraud
-
-Not Fraud
-
-Actual Fraud
-
-40 (TP)
-
-10 (FN)
-
-Actual Not Fraud
-
-5 (FP)
-
-45 (TN)
-
-From the confusion matrix:
-
-True Positive = 40
-
-True Negative = 45
-
-False Positive = 5
-
-False Negative = 10
-
-Total Predictions = 100
-
-Correct predictions = TP + TN
-
-= 40 + 45 = 85
-
-Incorrect predictions = FP + FN
-
-= 5 + 10 = 15
-
-11.4 Importance of Confusion Matrix
-
-Shows correct and incorrect predictions separately.
-
-Helps identify the types of classification errors.
-
-Provides the basic values required to calculate other evaluation metrics.
-
-Helps compare classification models.
-
-Useful for evaluating imbalanced datasets.
-
-Helps determine whether a model produces too many false positives or false negatives.
-
-12. Accuracy
-
-Accuracy is a classification evaluation metric that measures the proportion of correctly predicted observations out of the total number of observations.
-
-It indicates how often a classification model makes correct predictions.
-
-12.1 Formula of Accuracy
-
-Accuracy = (TP + TN) / (TP + TN + FP + FN)
-
-Where:
-
-TP = True Positive
-
-TN = True Negative
-
-FP = False Positive
-
-FN = False Negative
-
-To express accuracy as a percentage:
-
-Accuracy (%) = [(TP + TN) / Total Predictions] × 100
-
-12.2 Example of Accuracy Calculation
-
-Using the previous confusion matrix:
-
-TP = 40
-
-TN = 45
-
-FP = 5
-
-FN = 10
-
-Accuracy = (TP + TN) / (TP + TN + FP + FN)
-
-Accuracy = (40 + 45) / (40 + 45 + 5 + 10)
-
-Accuracy = 85 / 100
-
-Accuracy = 0.85 × 100
-
-Accuracy = 85%
-
-This means the model correctly classified 85% of the total transactions.
-
-12.3 Advantages of Accuracy
-
-Easy to understand and calculate.
-
-Provides an overall measure of model performance.
-
-Useful when classes are reasonably balanced.
-
-Helps compare different classification models.
-
-12.4 Limitations of Accuracy
-
-Can be misleading for imbalanced datasets.
-
-Does not separately measure false positives and false negatives.
-
-Does not indicate how well the model identifies a particular class.
-
-A model may achieve high accuracy by predicting only the majority class.
-
-Example:
-
-Suppose a dataset contains 950 genuine transactions and only 50 fraudulent transactions.
-
-A model that predicts every transaction as genuine will achieve 95% accuracy, even though it fails to detect every fraudulent transaction.
-
-Therefore, accuracy should not be used alone when evaluating imbalanced classification problems.
-
-13. Precision
-
-Precision measures the proportion of correctly predicted positive observations among all observations predicted as positive.
-
-It answers the question:
-
-Out of all the cases predicted as positive, how many were actually positive?
-
-Precision is especially important when False Positives are costly.
-
-13.1 Formula of Precision
-
-Precision = TP / (TP + FP)
-
-Where:
-
-TP = True Positive
-
-FP = False Positive
-
-13.2 Example of Precision Calculation
-
-Using the previous confusion matrix:
-
-TP = 40
-
-FP = 5
-
-Precision = TP / (TP + FP)
-
-Precision = 40 / (40 + 5)
-
-Precision = 40 / 45
-
-Precision = 0.8889 × 100
-
-Precision = 88.89%
-
-This means that out of all transactions predicted as fraudulent, approximately 88.89% were actually fraudulent.
-
-13.3 Importance of Precision
-
-Precision is important in situations where false positive predictions should be minimized.
-
-Examples:
-
-Email filtering: Avoid classifying genuine emails as Spam.
-
-Fraud detection: Avoid incorrectly flagging genuine transactions.
-
-Medical testing: Reduce unnecessary follow-up procedures caused by false alarms.
-
-13.4 Advantages of Precision
-
-Measures the reliability of positive predictions.
-
-Useful when false positives are expensive.
-
-Helps evaluate the quality of positive classifications.
-
-More informative than accuracy in some imbalanced datasets.
-
-13.5 Limitations of Precision
-
-Does not consider False Negatives.
-
-High precision does not necessarily mean that the model identifies most positive cases.
-
-Should often be considered together with Recall.
-
-14. Recall
-
-Recall measures the proportion of actual positive observations that are correctly identified by the classification model.
-
-It answers the question:
-
-Out of all the actual positive cases, how many did the model correctly identify?
-
-Recall is also known as Sensitivity or True Positive Rate.
-
-Recall is especially important when missing a positive case is costly.
-
-14.1 Formula of Recall
-
-Recall = TP / (TP + FN)
-
-Where:
-
-TP = True Positive
-
-FN = False Negative
-
-14.2 Example of Recall Calculation
-
-Using the previous confusion matrix:
-
-TP = 40
-
-FN = 10
-
-Recall = TP / (TP + FN)
-
-Recall = 40 / (40 + 10)
-
-Recall = 40 / 50
-
-Recall = 0.80 × 100
-
-Recall = 80%
-
-This means the model correctly identifies 80% of all actual fraudulent transactions.
-
-14.3 Importance of Recall
-
-Recall is important when False Negatives must be minimized.
-
-Examples:
-
-Medical diagnosis: Identify as many actual disease cases as possible.
-
-Fraud detection: Detect as many fraudulent transactions as possible.
-
-Cybersecurity: Identify as many genuine security threats as possible.
-
-Defect detection: Detect as many defective products as possible.
-
-14.4 Advantages of Recall
-
-Measures the model's ability to identify positive cases.
-
-Useful when missing a positive case has serious consequences.
-
-Important for imbalanced datasets.
-
-Helps evaluate detection-based classification systems.
-
-14.5 Limitations of Recall
-
-Does not consider False Positives.
-
-A model can achieve high recall by predicting many observations as positive.
-
-High recall may result in more false alarms.
-
-Should be considered together with Precision.
-
-15. F1-Score
-
-F1-Score is an evaluation metric that combines Precision and Recall into a single value.
-
-It is calculated using the harmonic mean of Precision and Recall.
-
-F1-Score is particularly useful when a balance between false positives and false negatives is required.
-
-15.1 Formula of F1-Score
-
-F1-Score = 2 × (Precision × Recall) / (Precision + Recall)
-
-Where:
-
-Precision measures the correctness of positive predictions.
-
-Recall measures the ability to identify actual positive cases.
-
-An equivalent formula using confusion matrix values is:
-
-F1-Score = 2TP / (2TP + FP + FN)
-
-15.2 Example of F1-Score Calculation
-
-Using the previous confusion matrix:
-
-TP = 40
-
-FP = 5
-
-FN = 10
-
-Precision = 88.89% = 0.8889
-
-Recall = 80% = 0.80
-
-F1-Score = 2 × (Precision × Recall) / (Precision + Recall)
-
-F1-Score = 2 × (0.8889 × 0.80) / (0.8889 + 0.80)
-
-F1-Score ≈ 0.8421
-
-F1-Score ≈ 84.21%
-
-This indicates the model achieves a combined Precision and Recall score of approximately 84.21%.
-
-15.3 Why is the Harmonic Mean Used?
-
-The harmonic mean is used because it penalizes situations where Precision and Recall are significantly different.
-
-For example:
-
-Precision = 90%
-
-Recall = 30%
-
-Although Precision is high, Recall is very low. The F1-Score reflects this imbalance and produces a lower combined score.
-
-Therefore, a high F1-Score generally requires both Precision and Recall to be reasonably high.
-
-15.4 Advantages of F1-Score
-
-Combines Precision and Recall into one metric.
-
-Useful for imbalanced classification problems.
-
-Penalizes large differences between Precision and Recall.
-
-Helps evaluate models where both false positives and false negatives matter.
-
-15.5 Limitations of F1-Score
-
-Does not directly consider True Negatives.
-
-May not be suitable when false positives and false negatives have very different costs.
-
-Does not provide a complete picture of model performance by itself.
-
-The standard F1-Score treats Precision and Recall equally.
-
-16. Comparison of Classification Evaluation Metrics
-
-Different evaluation metrics measure different aspects of a classification model. Selecting the correct metric depends on the application and the cost of prediction errors.
-
-Metric
-
-Formula
-
-Measures
-
-Accuracy
-
-(TP + TN) / (TP + TN + FP + FN)
-
-Overall correctness
-
-Precision
-
-TP / (TP + FP)
-
-Correctness of positive predictions
-
-Recall
-
-TP / (TP + FN)
-
-Identification of actual positive cases
-
-F1-Score
-
-2 × (Precision × Recall) / (Precision + Recall)
-
-Balance between Precision and Recall
-
-16.1 Precision vs Recall
-
-Precision
-
-Recall
-
-Focuses on predicted positive cases.
-
-Focuses on actual positive cases.
-
-Uses TP and FP.
-
-Uses TP and FN.
-
-Helps reduce False Positives.
-
-Helps reduce False Negatives.
-
-Important when false alarms are costly.
-
-Important when missing positive cases is costly.
-
-Example: Spam detection.
-
-Example: Disease detection.
-
-16.2 When to Use Each Metric?
-
-Accuracy: Use when the dataset is reasonably balanced and both classes are important.
-
-Precision: Use when False Positives should be minimized.
-
-Recall: Use when False Negatives should be minimized.
-
-F1-Score: Use when both Precision and Recall are important and a balance is required.
-
-17. Python Implementation of Binary Classification and Performance Evaluation
-
-Python provides libraries such as Scikit-learn to train classification models and evaluate their performance.
-
-The following example uses Logistic Regression to classify the Iris dataset into two classes and evaluates the model using a confusion matrix, Accuracy, Precision, Recall, and F1-Score.
-
-17.1 Required Libraries
-
-import numpy as np
+```python
 import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.cluster import AgglomerativeClustering
+from scipy.cluster.hierarchy import dendrogram, linkage
 
-from sklearn.datasets import load_iris
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    confusion_matrix,
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    ConfusionMatrixDisplay
+# Generate sample dataset
+X, y = make_blobs(
+    n_samples=100,
+    centers=3,
+    random_state=42
 )
 
-17.2 Load and Prepare the Dataset
+# Create dendrogram
+Z = linkage(X, method="ward")
 
-# Load Iris dataset
-iris = load_iris()
-
-# Select only two classes for binary classification
-X = iris.data[iris.target != 2, :2]
-y = iris.target[iris.target != 2]
-
-# Split data into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
-)
-
-Explanation:
-
-load_iris() loads the Iris flower dataset.
-
-iris.data contains the input features.
-
-iris.target contains the class labels.
-
-iris.target != 2 selects only two classes, making the problem a binary classification task.
-
-:2 selects the first two input features.
-
-train_test_split() divides the dataset into training and testing data.
-
-test_size=0.2 reserves 20% of the data for testing.
-
-random_state=42 makes the split reproducible.
-
-stratify=y maintains the class proportions in both sets.
-
-17.3 Train the Logistic Regression Model
-
-# Create Logistic Regression model
-model = LogisticRegression()
-
-# Train the model
-model.fit(X_train, y_train)
-
-# Predict test data
-y_pred = model.predict(X_test)
-
-Explanation:
-
-LogisticRegression() creates the classification model.
-
-fit() trains the model using the training dataset.
-
-predict() generates predicted class labels for the testing dataset.
-
-y_pred stores the predicted results.
-
-17.4 Calculate Confusion Matrix
-
-# Calculate confusion matrix
-cm = confusion_matrix(y_test, y_pred)
-
-print("Confusion Matrix:")
-print(cm)
-
-Explanation:
-
-confusion_matrix() compares actual and predicted class labels.
-
-It calculates True Positives, True Negatives, False Positives, and False Negatives.
-
-The resulting matrix helps identify correct and incorrect predictions.
-
-17.5 Calculate Performance Metrics
-
-# Calculate evaluation metrics
-accuracy = accuracy_score(y_test, y_pred)
-precision = precision_score(y_test, y_pred)
-recall = recall_score(y_test, y_pred)
-f1 = f1_score(y_test, y_pred)
-
-print("Accuracy:", accuracy)
-print("Precision:", precision)
-print("Recall:", recall)
-print("F1-Score:", f1)
-
-Explanation:
-
-accuracy_score() calculates overall prediction accuracy.
-
-precision_score() calculates the correctness of positive predictions.
-
-recall_score() calculates how many actual positive cases were identified.
-
-f1_score() calculates the harmonic mean of Precision and Recall.
-
-Scikit-learn uses label 1 as the positive class by default for these binary metrics.
-
-17.6 Visualize the Confusion Matrix
-
-# Display confusion matrix
-display = ConfusionMatrixDisplay(
-    confusion_matrix=cm,
-    display_labels=iris.target_names[:2]
-)
-
-display.plot(cmap="Blues")
-plt.title("Binary Classification Confusion Matrix")
+plt.figure(figsize=(10, 5))
+dendrogram(Z)
+plt.title("Hierarchical Clustering Dendrogram")
+plt.xlabel("Data Points")
+plt.ylabel("Distance")
 plt.show()
 
-Explanation:
-
-ConfusionMatrixDisplay() creates a visual representation of the confusion matrix.
-
-display_labels assigns meaningful class names.
-
-plot() displays the matrix.
-
-plt.show() displays the final visualization.
-
-17.7 Expected Output
-
-The program displays:
-
-A confusion matrix comparing actual and predicted classes.
-
-Accuracy of the Logistic Regression model.
-
-Precision of positive predictions.
-
-Recall of actual positive cases.
-
-F1-Score representing the balance between Precision and Recall.
-
-A graphical confusion matrix.
-
-Note: Exact metric values may vary if the dataset, feature selection, model settings, or train-test split changes.
-
-18. Summary
-
-Binary Classification divides data into two possible classes.
-
-Linear Classification uses a weighted combination of input features to separate classes.
-
-Logistic Regression uses the sigmoid function to estimate class probabilities.
-
-A Decision Boundary separates different classes in the feature space.
-
-A Confusion Matrix compares actual and predicted class labels.
-
-Accuracy measures the overall proportion of correct predictions.
-
-Precision measures the correctness of positive predictions.
-
-Recall measures the ability to identify actual positive cases.
-
-F1-Score combines Precision and Recall using their harmonic mean.
-
-Multiple evaluation metrics should be considered to understand classification performance effectively.
-
-
-19. Multiclass Classification
-
-Multiclass Classification is a type of supervised machine learning in which a model classifies input data into more than two mutually exclusive classes or categories.
-
-Unlike binary classification, which predicts between two classes, multiclass classification handles three or more possible classes.
-
-The model learns patterns from labelled training data and uses those patterns to predict the correct category for new, unseen data.
-
-19.1 Examples of Multiclass Classification
-
-Multiclass classification is used in various real-world applications.
-
-Application
-
-Possible Classes
-
-Fruit Recognition
-
-Apple, Banana, Orange, Mango
-
-Animal Classification
-
-Cat, Dog, Horse, Elephant
-
-Handwritten Digit Recognition
-
-0, 1, 2, 3, 4, 5, 6, 7, 8, 9
-
-Weather Prediction
-
-Sunny, Rainy, Cloudy, Snowy
-
-Medical Diagnosis
-
-Flu, Diabetes, Malaria, Pneumonia
-
-News Classification
-
-Sports, Politics, Technology, Business
-
-Example:
-
-Consider an image classification system that identifies different types of fruits.
-
-The input image is processed by a trained machine learning model. Based on the features learned during training, the model predicts whether the image represents an Apple, Banana, Orange, or Mango.
-
-19.2 Working of Multiclass Classification
-
-Multiclass classification generally follows these steps:
-
-Data Collection: Collect labelled data containing multiple classes.
-
-Data Preprocessing: Handle missing values, remove inconsistencies, encode categorical variables, and scale features when required.
-
-Feature Extraction: Identify useful characteristics that help distinguish between different classes.
-
-Model Training: Train the classification algorithm using labelled training data.
-
-Class Prediction: The trained model calculates scores or probabilities for the possible classes.
-
-Final Classification: Select the class with the highest predicted score or probability.
-
-Performance Evaluation: Evaluate predictions using a multiclass confusion matrix and metrics such as Precision, Recall, and F1-Score.
-
-19.3 Mathematical Representation
-
-For a classification problem containing K classes, a model may calculate a probability for each class.
-
-The predicted class is generally selected using:
-
-Predicted Class = argmax P(Y = k | X)
-
-Where:
-
-K represents the total number of classes.
-
-P(Y = k | X) represents the predicted probability that input X belongs to class k.
-
-argmax selects the class having the highest probability.
-
-Example:
-
-Suppose a model predicts the following probabilities for a fruit image:
-
-Class
-
-Predicted Probability
-
-Apple
-
-0.10
-
-Banana
-
-0.75
-
-Orange
-
-0.10
-
-Mango
-
-0.05
-
-The highest probability is 0.75, which belongs to Banana.
-
-Therefore, the predicted class is Banana.
-
-19.4 Characteristics of Multiclass Classification
-
-Handles three or more classes.
-
-Uses labelled training data.
-
-Predicts one class from multiple possible categories in standard single-label classification.
-
-Can use algorithms such as Decision Trees, Random Forest, K-Nearest Neighbors, and Logistic Regression.
-
-May use strategies such as One-vs-All and One-vs-One.
-
-Requires suitable evaluation methods to measure performance across all classes.
-
-20. One-vs-All and One-vs-One Classification Techniques
-
-One-vs-All and One-vs-One are two important strategies used to solve multiclass classification problems, especially when an algorithm is naturally designed for binary classification.
-
-Both techniques convert a multiclass problem into multiple binary classification problems.
-
-20.1 One-vs-All (OvA)
-
-One-vs-All, also known as One-vs-Rest (OvR), is a multiclass classification strategy in which one binary classifier is trained for each class.
-
-Each classifier separates one particular class from all the remaining classes.
-
-For a dataset containing K classes, the One-vs-All strategy requires K binary classifiers.
-
-Working of One-vs-All:
-
-Identify all the classes in the dataset.
-
-Select one class as the positive class.
-
-Combine all the remaining classes into a single negative class.
-
-Train a binary classifier to distinguish the selected class from all others.
-
-Repeat the process for every class.
-
-During prediction, obtain a score or probability from each classifier.
-
-Select the class with the highest score.
-
-Example:
-
-Consider a fruit classification problem containing three classes:
-
-Apple
-
-Banana
-
-Orange
-
-The One-vs-All strategy creates three binary classifiers.
-
-Classifier
-
-Positive Class
-
-Negative Class
-
-Classifier 1
-
-Apple
-
-Banana + Orange
-
-Classifier 2
-
-Banana
-
-Apple + Orange
-
-Classifier 3
-
-Orange
-
-Apple + Banana
-
-Each classifier learns to recognize one particular fruit against all other fruits.
-
-Prediction Example:
-
-Suppose the classifiers produce these scores for a new fruit image:
-
-Classifier
-
-Score
-
-Apple
-
-0.20
-
-Banana
-
-0.75
-
-Orange
-
-0.35
-
-The highest score is 0.75, corresponding to Banana.
-
-Therefore, the model predicts the fruit as Banana.
-
-Number of Classifiers:
-
-For K classes:
-
-Number of classifiers = K
-
-For example:
-
-3 classes = 3 classifiers
-
-5 classes = 5 classifiers
-
-10 classes = 10 classifiers
-
-Advantages of One-vs-All:
-
-Simple and easy to implement.
-
-Requires fewer classifiers compared with One-vs-One.
-
-Suitable for datasets containing many classes.
-
-Each classifier focuses on identifying one particular class.
-
-Can work with many binary classification algorithms.
-
-Limitations of One-vs-All:
-
-Each classifier must distinguish one class from all remaining classes.
-
-Class imbalance may occur when one class contains fewer observations than all other classes combined.
-
-Scores from different classifiers may not always be directly comparable.
-
-Some classifiers may produce conflicting predictions.
-
-20.2 One-vs-One (OvO)
-
-One-vs-One is a multiclass classification strategy in which a separate binary classifier is trained for every possible pair of classes.
-
-Each classifier learns to distinguish between two classes only.
-
-For K classes, the One-vs-One strategy requires:
-
-Number of Classifiers = K(K - 1) / 2
-
-Working of One-vs-One:
-
-Identify all the classes in the dataset.
-
-Select every possible pair of classes.
-
-Train a separate binary classifier for each pair.
-
-Each classifier learns to distinguish between its selected two classes.
-
-During prediction, all classifiers evaluate the new input.
-
-Each classifier votes for one of its two classes.
-
-The class receiving the highest number of votes is selected as the final prediction.
-
-Example:
-
-Consider the same fruit classification problem containing three classes:
-
-Apple
-
-Banana
-
-Orange
-
-The One-vs-One strategy creates three binary classifiers.
-
-Classifier
-
-Classes Compared
-
-Classifier 1
-
-Apple vs Banana
-
-Classifier 2
-
-Apple vs Orange
-
-Classifier 3
-
-Banana vs Orange
-
-Prediction Example:
-
-Suppose a new fruit image is evaluated by all three classifiers.
-
-Classifier
-
-Predicted Class
-
-Apple vs Banana
-
-Banana
-
-Apple vs Orange
-
-Apple
-
-Banana vs Orange
-
-Banana
-
-The votes are:
-
-Apple = 1 vote
-
-Banana = 2 votes
-
-Orange = 0 votes
-
-Banana receives the highest number of votes.
-
-Therefore, the final prediction is Banana.
-
-Number of Classifiers:
-
-For K classes:
-
-Number of classifiers = K(K - 1) / 2
-
-For example:
-
-3 classes = 3 classifiers
-
-4 classes = 6 classifiers
-
-5 classes = 10 classifiers
-
-10 classes = 45 classifiers
-
-Advantages of One-vs-One:
-
-Each classifier focuses on only two classes.
-
-Useful when individual classes are easier to separate in pairs.
-
-Each classifier may require training data from only its two selected classes.
-
-Commonly used with Support Vector Machines.
-
-Limitations of One-vs-One:
-
-Requires a large number of classifiers as the number of classes increases.
-
-Training and storing many classifiers can increase computational cost.
-
-Prediction requires evaluating multiple classifiers.
-
-Voting ties may require a tie-breaking strategy.
-
-20.3 Difference Between One-vs-All and One-vs-One
-
-One-vs-All (OvA)
-
-One-vs-One (OvO)
-
-Trains one classifier for each class.
-
-Trains one classifier for every pair of classes.
-
-Each classifier separates one class from all others.
-
-Each classifier separates two specific classes.
-
-Requires K classifiers.
-
-Requires K(K - 1) / 2 classifiers.
-
-Uses the highest classifier score for prediction.
-
-Usually uses majority voting.
-
-Each classifier may face class imbalance.
-
-Each classifier uses data from two classes.
-
-Generally requires fewer classifiers.
-
-Requires more classifiers as classes increase.
-
-Suitable when fewer classifiers are preferred.
-
-Useful with algorithms such as SVM that support pairwise classification.
-
-21. Multiclass Confusion Matrix
-
-A Multiclass Confusion Matrix is a table used to evaluate the performance of a classification model containing more than two classes.
-
-It compares actual class labels with predicted class labels and shows the number of correct and incorrect predictions for each class.
-
-Unlike a binary confusion matrix, which contains four main values, a multiclass confusion matrix contains one row and one column for every class.
-
-21.1 Structure of Multiclass Confusion Matrix
-
-Consider a classification problem containing three classes:
-
-Cat
-
-Dog
-
-Horse
-
-The confusion matrix can be represented as:
-
-Actual / Predicted
-
-Cat
-
-Dog
-
-Horse
-
-Cat
-
-40
-
-5
-
-5
-
-Dog
-
-3
-
-42
-
-5
-
-Horse
-
-2
-
-3
-
-45
-
-Explanation:
-
-Rows represent actual class labels.
-
-Columns represent predicted class labels.
-
-Diagonal values represent correct predictions.
-
-Off-diagonal values represent incorrect predictions.
-
-For example:
-
-40 Cats were correctly predicted as Cats.
-
-5 Cats were incorrectly predicted as Dogs.
-
-5 Cats were incorrectly predicted as Horses.
-
-42 Dogs were correctly predicted as Dogs.
-
-45 Horses were correctly predicted as Horses.
-
-21.2 Components of Multiclass Confusion Matrix
-
-In multiclass classification, each class can be evaluated separately by considering it as the positive class and combining all remaining classes into the negative class.
-
-For a particular class:
-
-1. True Positive (TP)
-
-The number of observations belonging to a class that are correctly predicted as that class.
-
-Example: A Cat image correctly classified as Cat.
-
-2. False Positive (FP)
-
-The number of observations from other classes that are incorrectly predicted as the selected class.
-
-Example: A Dog image incorrectly classified as Cat.
-
-3. False Negative (FN)
-
-The number of observations belonging to the selected class that are incorrectly predicted as another class.
-
-Example: A Cat image incorrectly classified as Dog.
-
-4. True Negative (TN)
-
-The number of observations that do not belong to the selected class and are correctly predicted as belonging to other classes.
-
-Example: A Dog or Horse image correctly classified as Dog or Horse instead of Cat.
-
-21.3 Example of Multiclass Confusion Matrix Calculation
-
-Using the previous matrix:
-
-Actual / Predicted
-
-Cat
-
-Dog
-
-Horse
-
-Cat
-
-40
-
-5
-
-5
-
-Dog
-
-3
-
-42
-
-5
-
-Horse
-
-2
-
-3
-
-45
-
-Total observations:
-
-50 + 50 + 50 = 150
-
-Correct predictions:
-
-40 + 42 + 45 = 127
-
-Incorrect predictions:
-
-150 - 127 = 23
-
-Overall Accuracy:
-
-Accuracy = Correct Predictions / Total Predictions
-
-Accuracy = 127 / 150
-
-Accuracy = 84.67%
-
-21.4 Importance of Multiclass Confusion Matrix
-
-Shows the performance of every class separately.
-
-Identifies which classes are frequently confused.
-
-Helps calculate per-class Precision and Recall.
-
-Helps identify weak-performing classes.
-
-Provides a detailed understanding of classification errors.
-
-Supports the evaluation of imbalanced multiclass datasets.
-
-22. Per-Class Precision and Per-Class Recall
-
-In multiclass classification, a model may perform differently for different classes.
-
-For example, a model may correctly identify most Cats but incorrectly classify many Dogs as Horses.
-
-Therefore, evaluating only overall accuracy may hide poor performance on individual classes.
-
-Per-Class Precision and Per-Class Recall measure the performance of a model separately for each class.
-
-22.1 Per-Class Precision
-
-Per-Class Precision measures how many observations predicted as a particular class actually belong to that class.
-
-To calculate Precision for a particular class, that class is treated as positive and all other classes are treated as negative.
-
-Formula:
-
-Precision for Class i = TPᵢ / (TPᵢ + FPᵢ)
-
-Where:
-
-TPᵢ = True Positives for Class i.
-
-FPᵢ = False Positives for Class i.
-
-Example: Precision for Cat
-
-Using the multiclass confusion matrix:
-
-Actual / Predicted
-
-Cat
-
-Dog
-
-Horse
-
-Cat
-
-40
-
-5
-
-5
-
-Dog
-
-3
-
-42
-
-5
-
-Horse
-
-2
-
-3
-
-45
-
-For Cat:
-
-TP = 40
-
-FP = 3 + 2 = 5
-
-Precision = 40 / (40 + 5)
-
-Precision = 40 / 45
-
-Precision for Cat = 88.89%
-
-This means that approximately 88.89% of all observations predicted as Cat were actually Cats.
-
-22.2 Per-Class Recall
-
-Per-Class Recall measures how many actual observations belonging to a particular class are correctly identified by the model.
-
-Formula:
-
-Recall for Class i = TPᵢ / (TPᵢ + FNᵢ)
-
-Where:
-
-TPᵢ = True Positives for Class i.
-
-FNᵢ = False Negatives for Class i.
-
-Example: Recall for Cat
-
-From the confusion matrix:
-
-TP = 40
-
-FN = 5 + 5 = 10
-
-Recall = 40 / (40 + 10)
-
-Recall = 40 / 50
-
-Recall for Cat = 80%
-
-This means that the model correctly identifies 80% of all actual Cat observations.
-
-22.3 Per-Class Precision and Recall for All Classes
-
-Using the same confusion matrix:
-
-Class
-
-TP
-
-FP
-
-FN
-
-Precision
-
-Recall
-
-Cat
-
-40
-
-5
-
-10
-
-88.89%
-
-80%
-
-Dog
-
-42
-
-8
-
-8
-
-84%
-
-84%
-
-Horse
-
-45
-
-10
-
-5
-
-81.82%
-
-90%
-
-Interpretation:
-
-Cat has high Precision but comparatively lower Recall.
-
-Dog has equal Precision and Recall.
-
-Horse has the highest Recall among the three classes.
-
-Horse has lower Precision because some observations from other classes are incorrectly predicted as Horse.
-
-This comparison helps identify which classes the model predicts reliably and which classes it fails to identify.
-
-22.4 Importance of Per-Class Evaluation
-
-Helps identify weak-performing classes.
-
-Provides a detailed evaluation of every category.
-
-Useful when different classes have different levels of importance.
-
-Helps detect performance problems hidden by overall accuracy.
-
-Supports model improvement and feature selection.
-
-23. Macro, Micro and Weighted Averaging Methods
-
-In multiclass classification, Precision, Recall, and F1-Score can be calculated separately for each class.
-
-However, it is often useful to combine these individual scores into a single overall metric.
-
-Macro, Micro, and Weighted Averaging are three methods used to calculate overall classification performance across multiple classes.
-
-They differ in how they combine the individual class scores.
-
-23.1 Macro Averaging
-
-Macro Averaging calculates the evaluation metric independently for every class and then takes the simple arithmetic mean of all class scores.
-
-Every class receives equal importance, regardless of the number of observations it contains.
-
-Formula:
-
-Macro Precision = (P₁ + P₂ + ... + Pₖ) / K
-
-Macro Recall = (R₁ + R₂ + ... + Rₖ) / K
-
-Macro F1-Score = (F1₁ + F1₂ + ... + F1ₖ) / K
-
-Where:
-
-Pᵢ = Precision of class i.
-
-Rᵢ = Recall of class i.
-
-F1ᵢ = F1-Score of class i.
-
-K = Total number of classes.
-
-Example:
-
-Suppose a classification model produces the following Precision values:
-
-Class
-
-Precision
-
-Cat
-
-90%
-
-Dog
-
-80%
-
-Horse
-
-70%
-
-Macro Precision:
-
-= (90 + 80 + 70) / 3
-
-= 240 / 3
-
-Macro Precision = 80%
-
-Each class contributes equally to the final score.
-
-Advantages of Macro Averaging:
-
-Gives equal importance to every class.
-
-Helps evaluate performance on minority classes.
-
-Useful for imbalanced datasets when every class matters.
-
-Makes it easier to identify poor performance in smaller classes.
-
-Limitations of Macro Averaging:
-
-Does not consider the number of observations in each class.
-
-Performance on a small class has the same weight as performance on a large class.
-
-Can be affected significantly by poor performance on a class with very few observations.
-
-23.2 Micro Averaging
-
-Micro Averaging combines the contributions of all classes by adding their individual True Positives, False Positives, and False Negatives before calculating the final metric.
-
-It considers every individual prediction equally.
-
-Formula:
-
-Micro Precision = ΣTPᵢ / (ΣTPᵢ + ΣFPᵢ)
-
-Micro Recall = ΣTPᵢ / (ΣTPᵢ + ΣFNᵢ)
-
-Micro F1-Score = 2 × (Micro Precision × Micro Recall) / (Micro Precision + Micro Recall)
-
-Where:
-
-ΣTPᵢ = Total True Positives across all classes.
-
-ΣFPᵢ = Total False Positives across all classes.
-
-ΣFNᵢ = Total False Negatives across all classes.
-
-Example:
-
-Consider the following values from the multiclass confusion matrix:
-
-Class
-
-TP
-
-FP
-
-FN
-
-Cat
-
-40
-
-5
-
-10
-
-Dog
-
-42
-
-8
-
-8
-
-Horse
-
-45
-
-10
-
-5
-
-Total
-
-127
-
-23
-
-23
-
-Micro Precision:
-
-= 127 / (127 + 23)
-
-= 127 / 150
-
-Micro Precision = 84.67%
-
-Micro Recall:
-
-= 127 / (127 + 23)
-
-= 127 / 150
-
-Micro Recall = 84.67%
-
-Micro F1-Score:
-
-= 2 × (0.8467 × 0.8467) / (0.8467 + 0.8467)
-
-Micro F1-Score = 84.67%
-
-In standard single-label multiclass classification, Micro Precision, Micro Recall, Micro F1-Score, and overall Accuracy are equal.
-
-Advantages of Micro Averaging:
-
-Considers all individual predictions.
-
-Useful when overall classification performance is important.
-
-Combines the contributions of all classes.
-
-Provides a single overall score.
-
-Limitations of Micro Averaging:
-
-Large classes can have greater influence because they contribute more observations.
-
-Poor performance on minority classes may be hidden.
-
-May not be suitable when every class must receive equal importance.
-
-23.3 Weighted Averaging
-
-Weighted Averaging calculates the evaluation metric separately for each class and then combines the scores using the number of actual observations in each class as weights.
-
-Classes containing more observations contribute more to the final score.
-
-Formula:
-
-Weighted Precision = Σ(Supportᵢ × Pᵢ) / ΣSupportᵢ
-
-Weighted Recall = Σ(Supportᵢ × Rᵢ) / ΣSupportᵢ
-
-Weighted F1-Score = Σ(Supportᵢ × F1ᵢ) / ΣSupportᵢ
-
-Where:
-
-Supportᵢ = Number of actual observations belonging to class i.
-
-Pᵢ = Precision of class i.
-
-Rᵢ = Recall of class i.
-
-F1ᵢ = F1-Score of class i.
-
-Example:
-
-Suppose a classification model produces the following Precision values:
-
-Class
-
-Precision
-
-Support
-
-Cat
-
-90%
-
-50
-
-Dog
-
-80%
-
-30
-
-Horse
-
-70%
-
-20
-
-Weighted Precision:
-
-= [(90 × 50) + (80 × 30) + (70 × 20)] / (50 + 30 + 20)
-
-= (4500 + 2400 + 1400) / 100
-
-= 8300 / 100
-
-Weighted Precision = 83%
-
-The Cat class contributes more because it contains the highest number of observations.
-
-Advantages of Weighted Averaging:
-
-Considers the distribution of observations across classes.
-
-Gives more importance to classes with greater support.
-
-Useful when the dataset contains different numbers of observations per class.
-
-Provides an overall score that reflects the class distribution.
-
-Limitations of Weighted Averaging:
-
-Minority classes may have less influence on the final score.
-
-Poor performance on smaller classes may be hidden.
-
-Does not give equal importance to all classes.
-
-23.4 Difference Between Macro, Micro and Weighted Averaging
-
-Macro Averaging
-
-Micro Averaging
-
-Weighted Averaging
-
-Calculates the metric separately for each class and takes the simple average.
-
-Combines TP, FP, and FN across all classes before calculating the metric.
-
-Calculates class-wise metrics and averages them using class support.
-
-Gives equal importance to every class.
-
-Gives equal importance to individual observations.
-
-Gives more importance to classes with more observations.
-
-Does not consider class size.
-
-Considers total prediction counts.
-
-Considers the number of actual observations in each class.
-
-Useful when minority classes are important.
-
-Useful for measuring overall performance.
-
-Useful when class distribution should influence the final score.
-
-Highlights performance across all classes equally.
-
-May be dominated by frequently occurring classes.
-
-Reflects the dataset's class distribution.
-
-23.5 Comparison Using an Imbalanced Dataset
-
-Consider a dataset containing:
-
-Cat = 900 observations
-
-Dog = 80 observations
-
-Horse = 20 observations
-
-Suppose the model performs very well on Cat but poorly on Dog and Horse.
-
-The three averaging methods may produce different results:
-
-Macro Averaging: Gives equal importance to Cat, Dog, and Horse. Poor performance on Dog and Horse reduces the overall score.
-
-Micro Averaging: Combines all predictions. The large Cat class may have a greater influence on the final score.
-
-Weighted Averaging: Gives more weight to Cat because it contains most of the observations.
-
-Therefore, the selection of an averaging method depends on whether the goal is to measure equal class performance, overall prediction performance, or performance according to class distribution.
-
-24. Python Implementation of Multiclass Classification Evaluation
-
-Python's Scikit-learn library provides built-in functions for calculating multiclass confusion matrices, per-class Precision and Recall, and Macro, Micro, and Weighted averaging scores.
-
-The following example uses the Iris dataset, which contains three flower classes.
-
-24.1 Required Libraries
-
-import numpy as np
-import matplotlib.pyplot as plt
-
-from sklearn.datasets import load_iris
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    confusion_matrix,
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    classification_report,
-    ConfusionMatrixDisplay
+# Apply Agglomerative Clustering
+model = AgglomerativeClustering(
+    n_clusters=3,
+    linkage="ward"
 )
 
-Explanation:
+labels = model.fit_predict(X)
 
-numpy is used for numerical operations.
-
-matplotlib.pyplot is used to display graphs.
-
-load_iris() loads the Iris dataset.
-
-train_test_split() divides the dataset into training and testing sets.
-
-LogisticRegression() creates a classification model.
-
-confusion_matrix() generates the multiclass confusion matrix.
-
-accuracy_score() calculates overall accuracy.
-
-precision_score() calculates Precision.
-
-recall_score() calculates Recall.
-
-f1_score() calculates the F1-Score.
-
-classification_report() displays detailed class-wise evaluation metrics.
-
-24.2 Load and Prepare the Dataset
-
-# Load Iris dataset
-iris = load_iris()
-
-# Input features
-X = iris.data
-
-# Target classes
-y = iris.target
-
-# Split dataset into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-    stratify=y
+# Visualize clusters
+plt.scatter(
+    X[:, 0],
+    X[:, 1],
+    c=labels,
+    cmap="viridis"
 )
 
-Explanation:
-
-iris.data contains four input features of Iris flowers.
-
-iris.target contains three target classes.
-
-The dataset is divided into 80% training data and 20% testing data.
-
-stratify=y maintains the class distribution in both sets.
-
-24.3 Train the Multiclass Classification Model
-
-# Create Logistic Regression model
-model = LogisticRegression(max_iter=200)
-
-# Train the model
-model.fit(X_train, y_train)
-
-# Predict test data
-y_pred = model.predict(X_test)
-
-Explanation:
-
-LogisticRegression() creates a classification model.
-
-max_iter=200 allows sufficient iterations for model convergence.
-
-fit() trains the model using the training dataset.
-
-predict() predicts the flower class for each testing observation.
-
-24.4 Generate Multiclass Confusion Matrix
-
-# Generate confusion matrix
-cm = confusion_matrix(y_test, y_pred)
-
-print("Multiclass Confusion Matrix:")
-print(cm)
-
-Explanation:
-
-confusion_matrix() compares actual and predicted class labels.
-
-Rows represent actual classes.
-
-Columns represent predicted classes.
-
-Diagonal values indicate correct predictions.
-
-Other values indicate incorrect predictions.
-
-24.5 Calculate Accuracy
-
-# Calculate accuracy
-accuracy = accuracy_score(y_test, y_pred)
-
-print("Accuracy:", accuracy)
-
-Explanation:
-
-accuracy_score() calculates the proportion of correctly classified observations out of the total testing observations.
-
-24.6 Calculate Per-Class Precision and Recall
-
-# Calculate per-class precision
-precision = precision_score(
-    y_test,
-    y_pred,
-    average=None,
-    zero_division=0
-)
-
-# Calculate per-class recall
-recall = recall_score(
-    y_test,
-    y_pred,
-    average=None,
-    zero_division=0
-)
-
-print("Per-Class Precision:", precision)
-print("Per-Class Recall:", recall)
-
-Explanation:
-
-average=None returns separate scores for every class.
-
-Each position in the output corresponds to a class label.
-
-zero_division=0 returns zero if a metric has a zero denominator instead of producing an undefined result.
-
-24.7 Calculate Macro, Micro and Weighted Averaging
-
-# Macro Averaging
-macro_precision = precision_score(
-    y_test, y_pred, average="macro"
-)
-
-macro_recall = recall_score(
-    y_test, y_pred, average="macro"
-)
-
-macro_f1 = f1_score(
-    y_test, y_pred, average="macro"
-)
-
-# Micro Averaging
-micro_precision = precision_score(
-    y_test, y_pred, average="micro"
-)
-
-micro_recall = recall_score(
-    y_test, y_pred, average="micro"
-)
-
-micro_f1 = f1_score(
-    y_test, y_pred, average="micro"
-)
-
-# Weighted Averaging
-weighted_precision = precision_score(
-    y_test, y_pred, average="weighted"
-)
-
-weighted_recall = recall_score(
-    y_test, y_pred, average="weighted"
-)
-
-weighted_f1 = f1_score(
-    y_test, y_pred, average="weighted"
-)
-
-print("Macro Precision:", macro_precision)
-print("Macro Recall:", macro_recall)
-print("Macro F1-Score:", macro_f1)
-
-print("Micro Precision:", micro_precision)
-print("Micro Recall:", micro_recall)
-print("Micro F1-Score:", micro_f1)
-
-print("Weighted Precision:", weighted_precision)
-print("Weighted Recall:", weighted_recall)
-print("Weighted F1-Score:", weighted_f1)
-
-Explanation:
-
-average="macro" calculates the simple average across all classes.
-
-average="micro" calculates the metric using combined class-wise prediction counts.
-
-average="weighted" calculates the average using the support of each class.
-
-The results help compare model performance under different averaging methods.
-
-24.8 Generate Classification Report
-
-# Display detailed classification report
-report = classification_report(
-    y_test,
-    y_pred,
-    target_names=iris.target_names,
-    zero_division=0
-)
-
-print("Classification Report:")
-print(report)
-
-Explanation:
-
-The classification report displays:
-
-Precision for each class.
-
-Recall for each class.
-
-F1-Score for each class.
-
-Support for each class.
-
-Overall accuracy.
-
-Macro average.
-
-Weighted average.
-
-Support represents the number of actual observations belonging to a particular class in the testing dataset.
-
-24.9 Visualize Multiclass Confusion Matrix
-
-# Display confusion matrix
-display = ConfusionMatrixDisplay(
-    confusion_matrix=cm,
-    display_labels=iris.target_names
-)
-
-display.plot(cmap="Blues")
-
-plt.title("Multiclass Confusion Matrix")
+plt.title("Agglomerative Clustering")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
 plt.show()
+```
 
-Explanation:
+---
 
-ConfusionMatrixDisplay() creates a visual representation of the confusion matrix.
+## 4. Partitioning-Based Clustering
 
-display_labels displays the names of the Iris flower classes.
+### 4.1 Introduction
 
-plot() generates the confusion matrix visualization.
+Partitioning-Based Clustering divides a dataset into a predefined number of clusters.
 
-plt.show() displays the graph.
+Each data point belongs to one cluster, and the algorithm attempts to group similar observations while minimizing the distance between data points and their representative cluster centres.
 
-24.10 Expected Output
+The two important partitioning algorithms are:
 
-The program displays:
+1. K-Means Clustering
+2. K-Medoids Clustering
 
-A multiclass confusion matrix for the three Iris flower classes.
+---
 
-Overall classification accuracy.
+## 5. K-Means Clustering Algorithm
 
-Individual Precision and Recall scores for each class.
+### 5.1 What is K-Means Clustering?
 
-Macro Precision, Recall, and F1-Score.
+K-Means is a partitioning-based unsupervised learning algorithm that divides a dataset into K clusters.
 
-Micro Precision, Recall, and F1-Score.
+Each cluster is represented by a centroid, which is calculated as the mean position of all data points belonging to that cluster.
 
-Weighted Precision, Recall, and F1-Score.
+The algorithm assigns each data point to the nearest centroid and repeatedly updates the centroids until the clusters become stable.
 
-A detailed classification report.
+Here, K represents the number of clusters specified before training.
 
-A graphical representation of the confusion matrix.
+**Example:**
 
-Note: Exact values depend on the dataset split, selected features, and model configuration.
+A shopping company wants to divide customers into three groups based on annual income and spending score.
 
-25. Summary
+By choosing K = 3, the K-Means algorithm creates three customer groups based on similarities in their features.
 
-Multiclass Classification predicts one class from three or more possible categories.
+### 5.2 Objective of K-Means
 
-One-vs-All trains one binary classifier for each class.
+The main objective of K-Means is to minimize the Within-Cluster Sum of Squares (WCSS).
 
-One-vs-One trains a binary classifier for every possible pair of classes.
+WCSS measures the sum of squared distances between each data point and the centroid of its assigned cluster.
 
-A Multiclass Confusion Matrix compares actual and predicted labels across all classes.
+**Formula:**
 
-Per-Class Precision measures the correctness of predictions for an individual class.
-
-Per-Class Recall measures how effectively the model identifies actual observations of an individual class.
-
-Macro Averaging gives equal importance to every class.
-
-Micro Averaging combines the prediction counts across all classes.
-
-Weighted Averaging considers the number of actual observations in each class.
-
-Scikit-learn provides built-in functions to calculate and visualize these evaluation metrics.
-
-
-26. Classification Algorithms
-
-Classification Algorithms are supervised machine learning algorithms used to assign input data to predefined categories or classes.
-
-These algorithms learn patterns from labelled training data and use the learned patterns to predict the class of new, unseen observations.
-
-Different classification algorithms use different approaches to separate data into classes.
-
-Some commonly used classification algorithms include:
-
-K-Nearest Neighbors (KNN)
-
-Support Vector Machine (SVM)
-
-Decision Tree
-
-Random Forest
-
-Logistic Regression
-
-Naive Bayes
-
-In this section, we study K-Nearest Neighbors and Support Vector Machine in detail.
-
-27. K-Nearest Neighbors (KNN)
-
-K-Nearest Neighbors (KNN) is a supervised machine learning algorithm used for classification and regression.
-
-It is a non-parametric, instance-based learning algorithm that predicts the class of a new data point by examining the K closest training data points.
-
-KNN does not build an explicit mathematical model during training. Instead, it stores the training data and uses it when a new prediction is required.
-
-It is also called a Lazy Learning Algorithm because most of the computation takes place during prediction rather than during training.
-
-27.1 Basic Concept of KNN
-
-The basic idea of KNN is that data points located close to each other are likely to belong to the same class.
-
-For example, consider a dataset containing two categories of fruits:
-
-Apples
-
-Oranges
-
-Suppose a new fruit is introduced into the dataset. The KNN algorithm examines the nearest existing fruits and identifies their categories.
-
-If most of the nearest fruits are Apples, the new fruit is classified as an Apple.
-
-If most are Oranges, it is classified as an Orange.
-
-The value of K determines how many neighboring data points are considered.
-
-<LearningViz type_id="KNN_NEIGHBOR_VOTING" initial_values={{k:5}}/>
-
-27.2 Working of KNN Algorithm
-
-The KNN algorithm works through the following steps:
-
-Step 1: Select the Value of K
-
-Choose the number of nearest neighbors to consider when classifying a new data point.
-
-For example, if K = 5, the algorithm examines the five closest training observations.
-
-Step 2: Calculate Distance
-
-Calculate the distance between the new data point and every observation in the training dataset.
-
-Euclidean Distance is commonly used for numerical features.
-
-Step 3: Find the Nearest Neighbors
-
-Arrange the calculated distances in ascending order and select the K observations having the smallest distances.
-
-Step 4: Perform Majority Voting
-
-Count the class labels among the selected neighbors.
-
-The class with the highest number of votes is selected as the predicted class.
-
-Step 5: Assign the Predicted Class
-
-Assign the new data point to the class receiving the majority of votes.
-
-27.3 Distance Measures in KNN
-
-KNN uses distance measures to determine how close two data points are.
-
-Some commonly used distance measures are:
-
-1. Euclidean Distance
-
-Euclidean Distance is the straight-line distance between two points in a feature space.
-
-For two points:
-
-A = (x₁, y₁)
-
-B = (x₂, y₂)
-
-The formula is:
-
-[
-d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
-]
-
-For n-dimensional data:
-
-[
-d(A,B)=\sqrt{\sum_{i=1}^{n}(A_i-B_i)^2}
-]
-
-Example:
-
-Consider two points:
-
-A = (2, 3)
-
-B = (5, 7)
-
-Euclidean Distance:
-
-[
-d=\sqrt{(5-2)^2+(7-3)^2}
-]
-
-[
-d=\sqrt{9+16}
-]
-
-[
-d=\sqrt{25}=5
-]
-
-Therefore, the distance between the two points is 5.
-
-2. Manhattan Distance
-
-Manhattan Distance calculates the sum of the absolute differences between corresponding feature values.
-
-Formula:
-
-[
-d(A,B)=\sum_{i=1}^{n}|A_i-B_i|
-]
-
-For the same points:
-
-A = (2, 3)
-
-B = (5, 7)
-
-[
-d=|5-2|+|7-3|
-]
-
-[
-d=3+4=7
-]
-
-Therefore, Manhattan Distance is 7.
-
-27.4 Selection of K Value
-
-The value of K plays an important role in the performance of the KNN algorithm.
-
-Small K values make the model sensitive to noise and individual data points.
-
-Large K values may include distant observations and reduce the influence of local patterns.
-
-Example:
-
-Suppose a new data point has five nearest neighbors:
-
-Neighbor
-
-Class
-
-1
-
-Apple
-
-2
-
-Apple
-
-3
-
-Orange
-
-4
-
-Apple
-
-5
-
-Orange
-
-If K = 5:
-
-Apple = 3 votes
-
-Orange = 2 votes
-
-The predicted class is Apple.
-
-27.5 Effect of Different K Values
-
-Small K Value:
-
-When K is small, the model considers only a few nearby observations.
-
-Advantages:
-
-Can identify local patterns.
-
-May provide flexible decision boundaries.
-
-Limitations:
-
-Highly sensitive to noise.
-
-May overfit the training data.
-
-Large K Value:
-
-When K is large, the model considers more neighboring observations.
-
-Advantages:
-
-Reduces the influence of individual noisy observations.
-
-Produces smoother decision boundaries.
-
-Limitations:
-
-May ignore local patterns.
-
-May underfit the data.
-
-Can favour the majority class.
-
-An appropriate K value is usually selected through validation techniques such as cross-validation.
-
-For binary classification, an odd K is often chosen to reduce the possibility of a voting tie. However, ties can still occur in multiclass classification.
-
-27.6 Feature Scaling in KNN
-
-Feature scaling is an important preprocessing step in KNN because the algorithm depends on distance calculations.
-
-If one feature has a much larger numerical range than another, it may dominate the distance calculation.
-
-Example:
-
-Consider two features:
-
-Age: 18 to 60
-
-Annual Income: ₹100,000 to ₹1,000,000
-
-Income has a much larger numerical range than age. Therefore, it may contribute more heavily to the distance calculation.
-
-To avoid this problem, techniques such as Standardization and Normalization are used.
-
-Standardization:
-
-[
-z=\frac{x-\mu}{\sigma}
-]
+\[
+WCSS=\sum_{j=1}^{K}\sum_{x_i\in C_j}
+\|x_i-\mu_j\|^2
+\]
 
 Where:
 
-x = Original feature value.
+- K = Number of clusters.
+- \(C_j\) = Data points belonging to cluster j.
+- \(x_i\) = Individual data point.
+- \(\mu_j\) = Centroid of cluster j.
+- \(\|x_i-\mu_j\|^2\) = Squared Euclidean distance from the point to its centroid.
 
-μ = Mean of the feature.
+The algorithm attempts to minimize this value.
 
-σ = Standard deviation.
+### 5.3 Working of K-Means Algorithm
 
-Standardization transforms features so that they have approximately zero mean and unit standard deviation.
+The K-Means algorithm works through the following steps:
 
-27.7 Advantages of KNN
+**Step 1: Select the Number of Clusters**
 
-Simple and easy to understand.
+Choose the value of K based on the required number of groups.
 
-Easy to implement.
+For example, K = 3 means the dataset will be divided into three clusters.
 
-Does not require a complex training process.
+**Step 2: Initialize Centroids**
 
-Supports both classification and regression.
+Select K initial centroids from the dataset.
 
-Can model nonlinear decision boundaries.
+Centroids can be initialized randomly or by using the K-Means++ method.
 
-Naturally handles multiclass classification.
+**Step 3: Calculate Distance**
 
-27.8 Limitations of KNN
+Calculate the distance between every data point and each centroid.
 
-Prediction can be slow for large datasets.
+Euclidean distance is commonly used.
 
-Requires storing the training data.
+**Step 4: Assign Data Points**
 
-Sensitive to irrelevant features.
+Assign each data point to the cluster whose centroid is nearest.
 
-Affected by the choice of K.
+**Step 5: Update Centroids**
 
-Sensitive to feature scaling.
+Calculate the mean of all data points belonging to each cluster.
 
-Performance may decrease in high-dimensional datasets because distance measurements become less informative.
+The new mean becomes the updated centroid.
 
-28. Support Vector Machine (SVM)
+\[
+\mu_j=\frac{1}{|C_j|}
+\sum_{x_i\in C_j}x_i
+\]
 
-Support Vector Machine (SVM) is a supervised machine learning algorithm used for classification and regression.
+**Step 6: Repeat the Process**
 
-It is mainly known for classification tasks and works by finding an optimal decision boundary that separates different classes.
+Repeat distance calculation, assignment and centroid updating.
 
-The decision boundary selected by SVM is called a Hyperplane.
+**Step 7: Stop the Algorithm**
 
-SVM attempts to find a hyperplane that maximizes the margin between the nearest data points belonging to different classes.
+The algorithm stops when:
 
-28.1 Basic Concept of SVM
+- Centroids no longer change significantly.
+- Cluster assignments remain unchanged.
+- The maximum number of iterations is reached.
 
-Consider a dataset containing two classes:
+### 5.4 K-Means++ Initialization
 
-Class +1
+K-Means++ is an improved centroid initialization technique.
 
-Class -1
+It selects initial centroids in a way that generally spreads them across the dataset.
 
-There may be several possible lines that separate these two classes.
+**Working:**
 
-SVM selects the separating line or hyperplane that creates the maximum possible margin between the two classes.
+1. Select the first centroid randomly.
+2. Calculate the squared distance of every data point from its nearest selected centroid.
+3. Select the next centroid with probability proportional to this squared distance.
+4. Repeat until K centroids are selected.
+5. Continue with the standard K-Means algorithm.
 
-A larger margin generally helps the model generalize better to unseen data.
+K-Means++ generally provides better initialization than simple random selection.
 
-28.2 Important Terms in SVM
+### 5.5 Advantages of K-Means
 
-1. Hyperplane
+1. Simple and easy to understand.
+2. Easy to implement.
+3. Computationally efficient for many datasets.
+4. Works effectively with large numerical datasets.
+5. Produces understandable cluster centres.
+6. Useful for customer segmentation and pattern discovery.
 
-A Hyperplane is a decision boundary used to separate different classes.
+### 5.6 Limitations of K-Means
 
-For two-dimensional data, it is a straight line.
+1. The number of clusters K must be selected before training.
+2. Results depend on initial centroid selection.
+3. Sensitive to outliers because centroids are calculated using means.
+4. Performs poorly with irregularly shaped clusters.
+5. Can struggle when clusters have different densities or sizes.
+6. Requires numerical features and a meaningful distance measure.
+7. Feature scaling is important when variables have different ranges.
+8. May converge to a local optimum rather than the global optimum.
 
-For three-dimensional data, it is a plane.
+### 5.7 Importance of Feature Scaling
 
-For higher-dimensional data, it is called a hyperplane.
+K-Means uses distance calculations. Therefore, features with larger numerical ranges can dominate the clustering process.
 
-2. Support Vectors
+For example:
 
-Support Vectors are the data points located closest to the decision boundary.
+- Age may range from 18 to 70.
+- Annual income may range from 10,000 to 1,000,000.
 
-These points play an important role in determining the position and orientation of the optimal hyperplane.
+Income may dominate the distance calculation if the features are not scaled.
 
-3. Margin
+Standardization or normalization helps bring features to comparable scales.
 
-Margin is the distance between the decision boundary and the nearest data points from each class.
+### 5.8 K-Means Implementation Using Python
 
-SVM attempts to maximize this margin.
-
-4. Decision Boundary
-
-The Decision Boundary is the separating hyperplane that divides the feature space into different class regions.
-
-5. Optimal Hyperplane
-
-The Optimal Hyperplane is the separating boundary that provides the maximum margin between the classes while satisfying the selected constraints.
-
-28.3 Mathematical Representation of SVM
-
-The linear decision boundary of SVM is represented as:
-
-[
-w^Tx+b=0
-]
-
-Where:
-
-w = Weight vector.
-
-x = Input feature vector.
-
-b = Bias or intercept.
-
-For a training observation, the classification rule is:
-
-[
-f(x)=w^Tx+b
-]
-
-The predicted class is determined by the sign of the function:
-
-If f(x) is positive, predict Class +1.
-
-If f(x) is negative, predict Class -1.
-
-For correctly classified observations with a unit margin convention:
-
-[
-y_i(w^Tx_i+b)\geq 1
-]
-
-Where yᵢ is the class label represented by either +1 or -1.
-
-28.4 Working of SVM
-
-Collect labelled training data.
-
-Identify the input features and class labels.
-
-Find possible separating hyperplanes.
-
-Identify the support vectors closest to the separating boundary.
-
-Calculate the margin between the classes.
-
-Select the hyperplane that maximizes the margin.
-
-Use the trained model to classify new observations.
-
-28.5 Advantages of SVM
-
-Effective in high-dimensional feature spaces.
-
-Works well when classes are clearly separated.
-
-Uses support vectors to determine the decision boundary.
-
-Supports linear and nonlinear classification.
-
-Kernel functions allow handling complex data patterns.
-
-Can perform well when the number of features is large compared with the number of observations.
-
-28.6 Limitations of SVM
-
-Training can be computationally expensive for large datasets.
-
-Selection of kernel and parameters can be difficult.
-
-Sensitive to feature scaling.
-
-Less interpretable than simple linear models.
-
-Performance may decrease when classes overlap significantly or contain substantial noise.
-
-29. Linear Support Vector Machine (Linear SVM)
-
-Linear Support Vector Machine is a type of SVM that uses a linear hyperplane to separate different classes.
-
-It is suitable when the data can be separated reasonably well using a straight line in two-dimensional space or a hyperplane in higher-dimensional space.
-
-Linear SVM attempts to maximize the margin between the two classes.
-
-29.1 Mathematical Representation of Linear SVM
-
-The linear decision boundary is:
-
-[
-w^Tx+b=0
-]
-
-The two margin boundaries in the standard hard-margin formulation are:
-
-[
-w^Tx+b=+1
-]
-
-[
-w^Tx+b=-1
-]
-
-The margin width is:
-
-[
-\text{Margin}=\frac{2}{|w|}
-]
-
-Where ||w|| represents the Euclidean norm of the weight vector.
-
-To maximize the margin, the hard-margin SVM minimizes:
-
-[
-\min_{w,b}\frac{1}{2}|w|^2
-]
-
-Subject to:
-
-[
-y_i(w^Tx_i+b)\geq 1
-]
-
-This formulation assumes that the training data is linearly separable.
-
-29.2 Working of Linear SVM
-
-Take the labelled training dataset.
-
-Identify the possible separating hyperplanes.
-
-Find the support vectors closest to the separating hyperplane.
-
-Calculate the margin between the two classes.
-
-Select the hyperplane with the maximum margin.
-
-Classify new observations according to which side of the hyperplane they fall on.
-
-29.3 Example of Linear SVM
-
-Consider a dataset containing two categories of students:
-
-Pass
-
-Fail
-
-The input features are:
-
-Study Hours
-
-Attendance Percentage
-
-The model learns a linear decision boundary that separates the two categories.
-
-When a new student's data is provided, the model checks which side of the learned hyperplane the student belongs to and predicts Pass or Fail.
-
-29.4 Advantages of Linear SVM
-
-Effective for linearly separable data.
-
-Suitable for high-dimensional datasets.
-
-Uses a maximum-margin decision boundary.
-
-Can be computationally efficient with suitable linear SVM solvers.
-
-Often performs well in text classification and document categorization.
-
-29.5 Limitations of Linear SVM
-
-Cannot naturally represent highly nonlinear class boundaries.
-
-Standard hard-margin SVM cannot handle overlapping or non-separable training data.
-
-Requires feature scaling when features have different ranges.
-
-Sensitive to noisy observations and outliers in the hard-margin setting.
-
-30. Soft Margin SVM
-
-Soft Margin SVM is an extension of the Support Vector Machine algorithm that allows some training observations to violate the margin or even be incorrectly classified.
-
-Unlike Hard Margin SVM, which requires every training observation to be correctly classified with a specified margin, Soft Margin SVM provides flexibility when the data contains noise or overlapping classes.
-
-It introduces Slack Variables to allow controlled violations of the margin constraints.
-
-30.1 Need for Soft Margin SVM
-
-In real-world datasets, classes are not always perfectly separable.
-
-Some observations may:
-
-Contain noise.
-
-Overlap with other classes.
-
-Be incorrectly labelled.
-
-Act as outliers.
-
-Fall inside the margin region.
-
-Hard Margin SVM may fail to find a feasible solution when such data is not linearly separable.
-
-Soft Margin SVM handles these situations by allowing certain violations while attempting to maintain a large margin.
-
-30.2 Slack Variables
-
-Slack Variables are additional variables introduced into SVM to measure how much a training observation violates the margin constraint.
-
-They are represented by:
-
-[
-\xi_i\geq 0
-]
-
-The modified constraint becomes:
-
-[
-y_i(w^Tx_i+b)\geq 1-\xi_i
-]
-
-Where:
-
-ξᵢ = Slack variable for observation i.
-
-ξᵢ = 0 means the observation satisfies the standard margin constraint.
-
-0 < ξᵢ ≤ 1 generally means the observation lies inside the margin but is still correctly classified.
-
-ξᵢ > 1 generally indicates that the observation is misclassified.
-
-30.3 Mathematical Representation of Soft Margin SVM
-
-The optimization objective is:
-
-[
-\min_{w,b,\xi}\left[
-\frac{1}{2}|w|^2+C\sum_{i=1}^{n}\xi_i
-\right]
-]
-
-Subject to:
-
-[
-y_i(w^Tx_i+b)\geq 1-\xi_i
-]
-
-[
-\xi_i\geq 0
-]
-
-Where:
-
-w = Weight vector.
-
-b = Bias.
-
-ξᵢ = Slack variable.
-
-C = Regularization parameter.
-
-n = Number of training observations.
-
-The objective balances two goals:
-
-Maximizing the margin by minimizing the weight norm.
-
-Penalizing margin violations through the slack variables.
-
-30.4 Role of C Parameter in Soft Margin SVM
-
-The parameter C controls the trade-off between maximizing the margin and penalizing classification errors.
-
-High C Value:
-
-Applies a stronger penalty to margin violations.
-
-Tries to classify training observations more strictly.
-
-Generally produces a narrower margin.
-
-Can become more sensitive to noise and overfitting.
-
-Low C Value:
-
-Allows more margin violations.
-
-Gives greater importance to maintaining a wider margin.
-
-Provides stronger regularization.
-
-May produce a simpler model, but excessive regularization can cause underfitting.
-
-30.5 Example of Soft Margin SVM
-
-Consider a dataset containing two classes of students:
-
-Pass
-
-Fail
-
-Some students may have similar study hours and attendance percentages even though they belong to different result categories.
-
-Therefore, a perfectly separating straight line may not exist.
-
-Soft Margin SVM allows a limited number of observations to fall inside the margin or be misclassified.
-
-This helps the model find a more flexible decision boundary.
-
-30.6 Advantages of Soft Margin SVM
-
-Handles overlapping classes.
-
-Allows controlled classification errors.
-
-More practical for real-world datasets.
-
-Reduces the effect of some noisy observations.
-
-Provides a balance between margin size and training errors.
-
-30.7 Limitations of Soft Margin SVM
-
-Requires proper selection of the C parameter.
-
-A very high C may lead to overfitting.
-
-A very low C may lead to underfitting.
-
-May still struggle with highly nonlinear data unless suitable kernels are used.
-
-Feature scaling is generally important.
-
-30.8 Difference Between Hard Margin and Soft Margin SVM
-
-Hard Margin SVM
-
-Soft Margin SVM
-
-Requires perfect separation of training observations.
-
-Allows some margin violations and misclassifications.
-
-Does not use slack variables.
-
-Uses slack variables.
-
-Suitable for perfectly linearly separable data.
-
-Suitable for overlapping or noisy data.
-
-Highly sensitive to outliers.
-
-More flexible in the presence of outliers.
-
-Does not use the C regularization trade-off.
-
-Uses the C parameter to control violations.
-
-May not have a feasible solution for overlapping data.
-
-Can handle non-separable training data through controlled violations.
-
-31. Kernel Functions in SVM
-
-Kernel Functions are mathematical functions used in Support Vector Machines to handle nonlinear classification problems.
-
-When data cannot be separated using a straight line or linear hyperplane in its original feature space, kernel functions allow SVM to model more complex decision boundaries.
-
-They work by calculating relationships between observations as if the data had been transformed into a higher-dimensional feature space.
-
-This concept is known as the Kernel Trick.
-
-31.1 Need for Kernel Functions
-
-Consider a dataset in which one class is surrounded by another class.
-
-A straight line may not be able to separate the two classes effectively.
-
-A nonlinear boundary may be required to classify the observations correctly.
-
-Kernel functions help SVM handle such nonlinear relationships without explicitly calculating every transformed feature.
-
-Example:
-
-Suppose a dataset contains:
-
-Class A points located near the centre.
-
-Class B points located around the outer region.
-
-A straight-line boundary cannot separate these classes effectively.
-
-An RBF kernel can help create a curved decision boundary that separates the two classes.
-
-31.2 Kernel Trick
-
-The Kernel Trick is a mathematical technique that allows SVM to calculate similarities between data points in a higher-dimensional feature space without explicitly performing the complete transformation.
-
-A kernel function is represented as:
-
-[
-K(x_i,x_j)=\phi(x_i)^T\phi(x_j)
-]
-
-Where:
-
-K = Kernel function.
-
-xᵢ and xⱼ = Input data points.
-
-φ = Transformation into a higher-dimensional feature space.
-
-The result measures the inner product between transformed observations.
-
-The kernel function calculates this relationship directly from the original input features.
-
-31.3 Types of Kernel Functions in SVM
-
-Commonly used SVM kernel functions include:
-
-Linear Kernel
-
-Radial Basis Function (RBF/Gaussian) Kernel
-
-Polynomial Kernel
-
-Sigmoid Kernel
-
-The following sections explain the three nonlinear kernels in detail.
-
-32. Radial Basis Function (RBF/Gaussian) Kernel
-
-The Radial Basis Function (RBF) Kernel, also known as the Gaussian Kernel, is a popular kernel function used in Support Vector Machines.
-
-It is used to handle nonlinear classification problems by measuring the similarity between two data points based on their distance.
-
-Points that are closer to each other generally have higher similarity values, while points farther apart have lower similarity values.
-
-32.1 Mathematical Formula
-
-[
-K(x_i,x_j)=\exp(-\gamma|x_i-x_j|^2)
-]
-
-Where:
-
-K(xᵢ, xⱼ) = Similarity between two observations.
-
-xᵢ and xⱼ = Input data points.
-
-γ (gamma) = Kernel coefficient.
-
-||xᵢ - xⱼ||² = Squared Euclidean distance.
-
-exp = Exponential function.
-
-32.2 Working of RBF Kernel
-
-Take the input data points.
-
-Calculate the squared distance between pairs of observations.
-
-Apply the Gaussian kernel function.
-
-Convert the distance into a similarity value.
-
-Use the kernel similarities to construct a nonlinear decision boundary.
-
-Classify new observations based on the learned boundary.
-
-32.3 Role of Gamma Parameter
-
-Gamma controls the influence of individual training observations.
-
-High Gamma:
-
-Each observation has a smaller region of influence.
-
-The decision boundary becomes more complex.
-
-The model may become sensitive to individual observations.
-
-The risk of overfitting increases.
-
-Low Gamma:
-
-Each observation has a larger region of influence.
-
-The decision boundary becomes smoother.
-
-The model considers broader patterns.
-
-Very low gamma may cause underfitting.
-
-32.4 Example of RBF Kernel
-
-Consider a dataset containing two classes:
-
-Class A: Data points near the centre.
-
-Class B: Data points surrounding the centre.
-
-A linear SVM may not separate these classes using a straight line.
-
-The RBF kernel calculates similarities between observations and helps SVM construct a curved decision boundary.
-
-Therefore, the model can separate the central class from the surrounding class more effectively.
-
-32.5 Advantages of RBF Kernel
-
-Handles complex nonlinear relationships.
-
-Suitable for many practical classification problems.
-
-Can model flexible decision boundaries.
-
-Does not require manually creating complex polynomial features.
-
-Works well with properly scaled numerical data.
-
-32.6 Limitations of RBF Kernel
-
-Requires suitable selection of gamma and C.
-
-Can be computationally expensive for large datasets.
-
-May overfit when gamma is too high.
-
-Less interpretable than a linear kernel.
-
-Feature scaling is generally necessary.
-
-33. Polynomial Kernel
-
-The Polynomial Kernel is a kernel function used in SVM to model nonlinear relationships between input features.
-
-It calculates similarities between data points using polynomial combinations of their features.
-
-It allows SVM to create curved and more complex decision boundaries.
-
-33.1 Mathematical Formula
-
-[
-K(x_i,x_j)=(\gamma x_i^Tx_j+r)^d
-]
-
-Where:
-
-K(xᵢ, xⱼ) = Polynomial kernel value.
-
-xᵢ and xⱼ = Input feature vectors.
-
-γ = Kernel coefficient.
-
-xᵢᵀxⱼ = Dot product between the input vectors.
-
-r = Independent term or coefficient.
-
-d = Degree of the polynomial.
-
-33.2 Working of Polynomial Kernel
-
-Take the input data points.
-
-Calculate the dot product between the feature vectors.
-
-Multiply the dot product by gamma.
-
-Add the independent term r.
-
-Raise the result to the selected polynomial degree.
-
-Use the resulting kernel values to construct the decision boundary.
-
-33.3 Role of Polynomial Degree
-
-The degree parameter controls the complexity of the polynomial relationship.
-
-Low Degree:
-
-Produces simpler polynomial relationships.
-
-Usually creates less complex decision boundaries.
-
-May not capture complex patterns.
-
-High Degree:
-
-Allows more complex feature relationships.
-
-Can produce more flexible decision boundaries.
-
-May increase computational complexity and overfitting risk.
-
-33.4 Example of Polynomial Kernel
-
-Consider a dataset in which two classes cannot be separated effectively by a straight line.
-
-A polynomial kernel of degree 2 or 3 can help SVM capture nonlinear relationships between features.
-
-For example, a quadratic relationship may be required to distinguish between two classes.
-
-The polynomial kernel allows the model to consider interactions and higher-order combinations of the original features.
-
-33.5 Advantages of Polynomial Kernel
-
-Handles nonlinear relationships.
-
-Captures interactions between features.
-
-Provides control over complexity through the degree parameter.
-
-Useful when the data follows polynomial-like patterns.
-
-33.6 Limitations of Polynomial Kernel
-
-Selecting the correct polynomial degree can be difficult.
-
-High-degree kernels may lead to overfitting.
-
-Computational cost may increase with complexity.
-
-Can be sensitive to feature scaling and parameter selection.
-
-34. Sigmoid Kernel
-
-The Sigmoid Kernel is a kernel function used in SVM that resembles the activation function used in neural networks.
-
-It calculates similarity between two input vectors using the hyperbolic tangent function.
-
-The Sigmoid Kernel can model nonlinear relationships between data points.
-
-34.1 Mathematical Formula
-
-[
-K(x_i,x_j)=\tanh(\gamma x_i^Tx_j+r)
-]
-
-Where:
-
-K(xᵢ, xⱼ) = Kernel value.
-
-xᵢ and xⱼ = Input feature vectors.
-
-γ = Kernel coefficient.
-
-xᵢᵀxⱼ = Dot product between input vectors.
-
-r = Independent term or coefficient.
-
-tanh = Hyperbolic tangent function.
-
-34.2 Working of Sigmoid Kernel
-
-Take the input feature vectors.
-
-Calculate the dot product between the observations.
-
-Multiply the dot product by gamma.
-
-Add the independent term r.
-
-Apply the hyperbolic tangent function.
-
-Use the calculated kernel values for classification.
-
-34.3 Example of Sigmoid Kernel
-
-Consider a dataset containing two classes with a nonlinear relationship.
-
-The Sigmoid Kernel calculates similarity using a hyperbolic tangent function.
-
-It can help construct a nonlinear decision boundary when its parameters produce a valid kernel for the SVM optimization problem.
-
-34.4 Advantages of Sigmoid Kernel
-
-Can model nonlinear relationships.
-
-Has a mathematical form similar to neural network activation functions.
-
-Provides an alternative to RBF and Polynomial kernels.
-
-Can be useful for particular datasets and parameter settings.
-
-34.5 Limitations of Sigmoid Kernel
-
-Not suitable for every dataset.
-
-Requires careful selection of gamma and coefficient r.
-
-Not positive semidefinite for all parameter settings, so it may not always define a valid SVM kernel.
-
-Often less commonly used than RBF and Linear kernels.
-
-35. Comparison of SVM Kernel Functions
-
-Different kernel functions are suitable for different types of data and classification problems.
-
-Kernel
-
-Formula
-
-Main Characteristics
-
-Linear
-
-K(x, y) = xᵀy
-
-Uses a linear decision boundary.
-
-RBF / Gaussian
-
-K(x, y) = exp(-γ
-
-
-
-x-y
-
-
-
-²)
-
-Models flexible nonlinear relationships.
-
-Polynomial
-
-K(x, y) = (γxᵀy + r)ᵈ
-
-Models polynomial relationships and feature interactions.
-
-Sigmoid
-
-K(x, y) = tanh(γxᵀy + r)
-
-Uses a hyperbolic tangent similarity function.
-
-35.1 Linear Kernel vs RBF Kernel
-
-Linear Kernel
-
-RBF Kernel
-
-Uses a linear decision boundary.
-
-Can create nonlinear decision boundaries.
-
-Suitable for approximately linearly separable data.
-
-Suitable for complex nonlinear data.
-
-Generally simpler and easier to interpret.
-
-More flexible but less interpretable.
-
-Usually has fewer kernel parameters to tune.
-
-Requires tuning C and gamma.
-
-Often efficient for high-dimensional sparse data.
-
-May require more computation for large datasets.
-
-35.2 RBF Kernel vs Polynomial Kernel
-
-RBF Kernel
-
-Polynomial Kernel
-
-Based on squared Euclidean distance.
-
-Based on dot products and polynomial powers.
-
-Models flexible nonlinear patterns.
-
-Models polynomial relationships.
-
-Controlled mainly by gamma and C.
-
-Controlled by degree, gamma, coefficient r, and C.
-
-Does not require choosing a polynomial degree.
-
-Requires selection of polynomial degree.
-
-Often a useful general-purpose nonlinear kernel.
-
-Useful when polynomial feature interactions are appropriate.
-
-35.3 When to Use Different Kernel Functions?
-
-Linear Kernel: Use when data is approximately linearly separable or when working with high-dimensional sparse features.
-
-RBF Kernel: Use when the relationship between features and classes is nonlinear and the correct boundary is not known in advance.
-
-Polynomial Kernel: Use when feature interactions and polynomial relationships are expected.
-
-Sigmoid Kernel: Consider when its mathematical behaviour is appropriate for the data and its parameters satisfy the requirements of the SVM implementation.
-
-36. Python Implementation of KNN and SVM
-
-Scikit-learn provides built-in algorithms for implementing KNN and SVM classification models.
-
-The following example uses the Iris dataset to train and compare KNN, Linear SVM, Soft Margin SVM, and different kernel-based SVM models.
-
-36.1 Required Libraries
-
-import numpy as np
-import pandas as pd
+```python
 import matplotlib.pyplot as plt
-
-from sklearn.datasets import load_iris
-from sklearn.model_selection import train_test_split
+from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
 
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.svm import SVC, LinearSVC
-
-from sklearn.metrics import (
-    accuracy_score,
-    classification_report,
-    confusion_matrix
+# Generate sample dataset
+X, y = make_blobs(
+    n_samples=200,
+    centers=3,
+    random_state=42
 )
 
-36.2 Load and Prepare the Dataset
+# Scale the features
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
 
-# Load Iris dataset
-iris = load_iris()
+# Create K-Means model
+model = KMeans(
+    n_clusters=3,
+    init="k-means++",
+    n_init=10,
+    random_state=42
+)
 
-# Input features
-X = iris.data
+# Train the model and predict clusters
+labels = model.fit_predict(X_scaled)
 
-# Target classes
-y = iris.target
+# Display cluster information
+print("Cluster Labels:")
+print(labels)
 
-# Split the dataset
+print("Inertia:", model.inertia_)
+
+# Visualize clusters
+plt.scatter(
+    X_scaled[:, 0],
+    X_scaled[:, 1],
+    c=labels,
+    cmap="viridis"
+)
+
+plt.scatter(
+    model.cluster_centers_[:, 0],
+    model.cluster_centers_[:, 1],
+    color="red",
+    marker="X",
+    s=200,
+    label="Centroids"
+)
+
+plt.title("K-Means Clustering")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.legend()
+plt.show()
+```
+
+---
+
+## 6. Methods for Selecting the Optimal Number of Clusters
+
+Selecting the correct value of K is important because the quality of K-Means clustering depends on the number of clusters.
+
+Two commonly used evaluation techniques are:
+
+1. Elbow Method
+2. Silhouette Method
+
+### 6.1 Elbow Method
+
+The Elbow Method is used to estimate the appropriate number of clusters in K-Means.
+
+It calculates WCSS for different values of K and plots the results on a graph.
+
+As the number of clusters increases, WCSS generally decreases because data points become closer to their assigned centroids.
+
+The objective is to identify the point where the decrease in WCSS becomes less significant.
+
+This point is called the **Elbow Point**.
+
+**Working Steps:**
+
+1. Select a range of K values, such as 1 to 10.
+2. Apply K-Means separately for each K value.
+3. Calculate WCSS for every model.
+4. Plot K values on the X-axis.
+5. Plot WCSS on the Y-axis.
+6. Identify the point where the curve starts becoming less steep.
+7. Select that K value as a possible number of clusters.
+
+**Example:**
+
+Suppose WCSS decreases significantly from K = 1 to K = 3 but only slightly after K = 3.
+
+K = 3 may be a suitable choice because additional clusters provide relatively small improvements.
+
+**Python Implementation:**
+
+```python
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.datasets import make_blobs
+
+# Generate dataset
+X, y = make_blobs(
+    n_samples=200,
+    centers=4,
+    random_state=42
+)
+
+wcss = []
+
+# Calculate WCSS for different K values
+for k in range(1, 11):
+
+    model = KMeans(
+        n_clusters=k,
+        random_state=42,
+        n_init=10
+    )
+
+    model.fit(X)
+
+    wcss.append(model.inertia_)
+
+# Plot Elbow graph
+plt.plot(
+    range(1, 11),
+    wcss,
+    marker="o"
+)
+
+plt.title("Elbow Method")
+plt.xlabel("Number of Clusters (K)")
+plt.ylabel("WCSS")
+plt.show()
+```
+
+**Advantages:**
+
+- Simple to understand.
+- Easy to implement.
+- Helps identify a reasonable number of clusters.
+- Useful for K-Means optimization.
+
+**Limitations:**
+
+- The elbow point may not always be clearly visible.
+- Different datasets may produce ambiguous curves.
+- It does not directly measure how well-separated clusters are.
+
+### 6.2 Silhouette Method
+
+The Silhouette Method evaluates the quality of clustering by measuring how closely a data point belongs to its own cluster compared with other clusters.
+
+It considers two distances:
+
+**1. Intra-Cluster Distance (a):**
+
+The average distance between a data point and all other points in the same cluster.
+
+**2. Nearest-Cluster Distance (b):**
+
+The average distance between a data point and the points in the nearest different cluster.
+
+**Silhouette Score Formula:**
+
+\[
+s=\frac{b-a}{\max(a,b)}
+\]
+
+Where:
+
+- a = Average distance within the same cluster.
+- b = Lowest average distance to another cluster.
+- s = Silhouette coefficient.
+
+The silhouette score ranges from -1 to +1.
+
+**Interpretation:**
+
+| Score | Meaning |
+|---|---|
+| Close to +1 | Data point is well matched to its own cluster |
+| Close to 0 | Data point may lie between two clusters |
+| Close to -1 | Data point may be assigned to an incorrect cluster |
+
+The average silhouette score can be used to compare different clustering configurations.
+
+**Python Implementation:**
+
+```python
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+# Generate dataset
+X, y = make_blobs(
+    n_samples=200,
+    centers=4,
+    random_state=42
+)
+
+scores = []
+
+# Evaluate different cluster counts
+for k in range(2, 11):
+
+    model = KMeans(
+        n_clusters=k,
+        random_state=42,
+        n_init=10
+    )
+
+    labels = model.fit_predict(X)
+
+    score = silhouette_score(X, labels)
+
+    scores.append(score)
+
+    print("K =", k, "Silhouette Score =", score)
+
+# Plot scores
+plt.plot(
+    range(2, 11),
+    scores,
+    marker="o"
+)
+
+plt.title("Silhouette Method")
+plt.xlabel("Number of Clusters (K)")
+plt.ylabel("Silhouette Score")
+plt.show()
+```
+
+**Advantages:**
+
+1. Measures cluster cohesion and separation.
+2. Helps compare different numbers of clusters.
+3. Provides an interpretable score.
+4. Can identify poorly separated clusters.
+
+**Limitations:**
+
+1. Can be computationally expensive for large datasets.
+2. Interpretation depends on the dataset structure.
+3. A high average score does not guarantee that every cluster is meaningful.
+4. Requires at least two clusters and fewer clusters than data points.
+
+### 6.3 Difference Between Elbow and Silhouette Methods
+
+| Feature | Elbow Method | Silhouette Method |
+|---|---|---|
+| Main Purpose | Estimate optimal K | Evaluate clustering quality |
+| Measurement | WCSS | Silhouette Score |
+| Range | Non-negative | -1 to +1 |
+| Evaluation | Cluster compactness | Compactness and separation |
+| Best Result | Clear elbow point | Higher average score |
+| Limitation | Elbow may be unclear | Can be expensive |
+
+---
+
+## 7. K-Medoids Clustering
+
+### 7.1 What is K-Medoids?
+
+K-Medoids is a partitioning-based clustering algorithm similar to K-Means.
+
+However, instead of representing a cluster using the mean of its data points, K-Medoids selects an actual data point as the cluster centre.
+
+This representative data point is called a **Medoid**.
+
+The algorithm attempts to minimize the total dissimilarity between data points and their assigned medoids.
+
+### 7.2 Working of K-Medoids
+
+A commonly used K-Medoids algorithm is Partitioning Around Medoids (PAM).
+
+**Working Steps:**
+
+1. Select K actual data points as initial medoids.
+2. Assign every data point to its nearest medoid.
+3. Calculate the total clustering cost.
+4. Select a medoid and consider replacing it with a non-medoid data point.
+5. Calculate the new clustering cost.
+6. Accept the replacement if it reduces the total cost.
+7. Repeat the process until no beneficial swap is found.
+
+### 7.3 Advantages of K-Medoids
+
+1. More resistant to outliers than K-Means.
+2. Uses actual data points as cluster representatives.
+3. Can work with different distance or dissimilarity measures.
+4. Useful when calculating a meaningful average is not possible.
+5. Can be applied to certain non-numerical data when an appropriate dissimilarity measure is available.
+
+### 7.4 Limitations of K-Medoids
+
+1. Generally more computationally expensive than K-Means.
+2. Can become slow for very large datasets.
+3. The number of clusters K must be specified.
+4. Results may depend on initial medoid selection.
+5. Requires an appropriate distance or dissimilarity measure.
+
+### 7.5 Difference Between K-Means and K-Medoids
+
+| Feature | K-Means | K-Medoids |
+|---|---|---|
+| Cluster Centre | Centroid | Medoid |
+| Centre Representation | Mean of data points | Actual data point |
+| Outlier Sensitivity | More sensitive | Generally less sensitive |
+| Distance | Commonly Euclidean | Supports different dissimilarities |
+| Computational Cost | Usually lower | Usually higher |
+| Data Type | Primarily numerical | Can support non-numerical data with suitable distances |
+| Main Objective | Minimize squared distances | Minimize total dissimilarity |
+
+---
+
+## 8. Density-Based Clustering
+
+### 8.1 Introduction to Density-Based Clustering
+
+Density-Based Clustering identifies clusters based on the density of data points in a particular region.
+
+A cluster is formed when many data points are located close to one another, creating a dense region.
+
+Regions containing very few data points are considered low-density areas and may be treated as noise or outliers.
+
+Unlike K-Means, density-based clustering does not require the number of clusters to be specified in advance.
+
+The most commonly used density-based algorithm is DBSCAN.
+
+### 8.2 DBSCAN Algorithm
+
+DBSCAN stands for **Density-Based Spatial Clustering of Applications with Noise**.
+
+It groups data points that are closely packed together and identifies isolated points as noise.
+
+DBSCAN is particularly useful for discovering clusters with irregular or non-circular shapes.
+
+### 8.3 Important Parameters of DBSCAN
+
+DBSCAN uses two main parameters:
+
+**1. Epsilon (eps)**
+
+Epsilon defines the maximum distance between two points for them to be considered neighbours.
+
+A larger epsilon creates larger neighbourhoods, while a smaller epsilon creates smaller neighbourhoods.
+
+**2. Minimum Samples (min_samples)**
+
+Defines the minimum number of data points required within the epsilon neighbourhood for a point to be considered a core point.
+
+The point itself is included in this count in scikit-learn's DBSCAN implementation.
+
+### 8.4 Types of Points in DBSCAN
+
+**1. Core Point**
+
+A core point has at least the minimum required number of points within its epsilon neighbourhood.
+
+It belongs to a dense region and can help expand a cluster.
+
+**2. Border Point**
+
+A border point does not have enough neighbours to become a core point, but it lies within the neighbourhood of a core point.
+
+It can belong to a cluster without expanding it.
+
+**3. Noise Point**
+
+A noise point is neither a core point nor a border point.
+
+It does not belong to any identified cluster and is assigned the label -1 in scikit-learn.
+
+### 8.5 Working of DBSCAN
+
+**Step 1: Select Parameters**
+
+Choose suitable values for epsilon and min_samples.
+
+**Step 2: Select an Unvisited Point**
+
+Choose a data point that has not yet been processed.
+
+**Step 3: Find Neighbouring Points**
+
+Calculate the epsilon neighbourhood of the selected point.
+
+**Step 4: Check Density**
+
+If the neighbourhood contains fewer than min_samples points, mark the point as noise temporarily.
+
+Otherwise, identify it as a core point and create a new cluster.
+
+**Step 5: Expand the Cluster**
+
+Add neighbouring points to the cluster.
+
+If a neighbouring point is also a core point, include its neighbours in the cluster expansion process.
+
+**Step 6: Continue Processing**
+
+Repeat the process for unvisited points.
+
+**Step 7: Complete Clustering**
+
+Stop when all points have been processed.
+
+The final output contains clusters and possible noise points.
+
+### 8.6 Advantages of DBSCAN
+
+1. Does not require the number of clusters to be specified.
+2. Can identify irregularly shaped clusters.
+3. Detects noise and outliers.
+4. Works well when clusters are separated by low-density regions.
+5. Does not depend on centroid calculations.
+
+### 8.7 Limitations of DBSCAN
+
+1. Selecting suitable eps and min_samples values can be difficult.
+2. Struggles when clusters have significantly different densities.
+3. Distance calculations become less meaningful in very high-dimensional spaces.
+4. Results are sensitive to feature scaling.
+5. May perform poorly when clusters overlap heavily.
+
+### 8.8 DBSCAN Implementation Using Python
+
+```python
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+from sklearn.cluster import DBSCAN
+from sklearn.preprocessing import StandardScaler
+
+# Generate sample dataset
+X, y = make_moons(
+    n_samples=300,
+    noise=0.08,
+    random_state=42
+)
+
+# Scale the data
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Create DBSCAN model
+model = DBSCAN(
+    eps=0.3,
+    min_samples=5
+)
+
+# Apply clustering
+labels = model.fit_predict(X_scaled)
+
+# Display cluster labels
+print("Cluster Labels:")
+print(labels)
+
+# Visualize clusters
+plt.scatter(
+    X_scaled[:, 0],
+    X_scaled[:, 1],
+    c=labels,
+    cmap="viridis"
+)
+
+plt.title("DBSCAN Clustering")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.show()
+```
+
+**Note:** The label `-1` represents noise points. The values of `eps` and `min_samples` should be selected according to the dataset.
+
+---
+
+## 9. Distribution-Based Clustering
+
+### 9.1 Introduction
+
+Distribution-Based Clustering assumes that data points are generated from a combination of probability distributions.
+
+Each cluster is represented by a probability distribution rather than only a geometric centre.
+
+The algorithm estimates the parameters of these distributions and determines how likely each data point belongs to each cluster.
+
+A commonly used distribution-based clustering algorithm is the Gaussian Mixture Model.
+
+### 9.2 Gaussian Mixture Model (GMM)
+
+A Gaussian Mixture Model is a probabilistic clustering technique that assumes the dataset is generated from a mixture of multiple Gaussian distributions.
+
+Each Gaussian distribution represents one cluster.
+
+Unlike K-Means, which assigns every data point to exactly one cluster, GMM calculates the probability that a data point belongs to each cluster.
+
+This is called **Soft Clustering**.
+
+### 9.3 Gaussian Distribution
+
+A Gaussian distribution, also known as a Normal Distribution, is a continuous probability distribution characterized by:
+
+1. Mean: Determines the centre of the distribution.
+2. Variance: Measures the spread of the distribution.
+3. Covariance: Describes relationships between features in multivariate data.
+
+A Gaussian distribution generally has a bell-shaped curve.
+
+### 9.4 Mathematical Representation of GMM
+
+The probability density function of a Gaussian Mixture Model is:
+
+\[
+p(x)=\sum_{k=1}^{K}\pi_k
+\mathcal{N}(x\mid\mu_k,\Sigma_k)
+\]
+
+Where:
+
+- K = Number of Gaussian components.
+- \(\pi_k\) = Mixing weight of component k.
+- \(\mu_k\) = Mean vector of component k.
+- \(\Sigma_k\) = Covariance matrix of component k.
+- \(\mathcal{N}\) = Gaussian probability distribution.
+
+The mixing weights satisfy:
+
+\[
+\sum_{k=1}^{K}\pi_k=1
+\]
+
+Each mixing weight represents the relative contribution of its Gaussian component.
+
+### 9.5 Working of Gaussian Mixture Model
+
+GMM commonly uses the Expectation-Maximization (EM) algorithm to estimate model parameters.
+
+The EM algorithm works through two main steps:
+
+**Step 1: Initialization**
+
+Initialize the Gaussian components with initial means, covariance matrices and mixing weights.
+
+**Step 2: Expectation Step (E-Step)**
+
+Calculate the probability that each data point belongs to each Gaussian component.
+
+These probabilities are called responsibilities.
+
+A data point may have different membership probabilities for different clusters.
+
+**Step 3: Maximization Step (M-Step)**
+
+Update the parameters of each Gaussian component using the calculated responsibilities.
+
+The algorithm updates:
+
+- Mean values.
+- Covariance matrices.
+- Mixing weights.
+
+**Step 4: Repeat**
+
+Repeat the E-step and M-step until the model parameters or likelihood converge.
+
+**Step 5: Final Clustering**
+
+Assign each data point to the component with the highest membership probability when a hard cluster label is required.
+
+### 9.6 Soft Clustering in GMM
+
+In soft clustering, a data point can belong to multiple clusters with different probabilities.
+
+**Example:**
+
+Suppose a customer has the following membership probabilities:
+
+| Cluster | Probability |
+|---|---:|
+| Cluster 1 | 0.70 |
+| Cluster 2 | 0.20 |
+| Cluster 3 | 0.10 |
+
+The customer has the highest probability of belonging to Cluster 1, but the model retains information about the other possible memberships.
+
+### 9.7 Advantages of GMM
+
+1. Supports soft clustering.
+2. Can represent elliptical clusters.
+3. Provides probability-based membership.
+4. More flexible than K-Means for clusters with different covariance structures.
+5. Useful for overlapping clusters.
+
+### 9.8 Limitations of GMM
+
+1. The number of Gaussian components must be selected.
+2. Assumes that data can be represented using Gaussian distributions.
+3. Sensitive to initialization.
+4. May converge to a local optimum.
+5. Can be computationally expensive with many components and complex covariance matrices.
+6. Performance may decrease when the actual data distribution is very different from the Gaussian mixture assumption.
+
+### 9.9 Selecting the Number of Components
+
+Two commonly used methods are:
+
+**1. Akaike Information Criterion (AIC)**
+
+AIC balances model fit with model complexity.
+
+**2. Bayesian Information Criterion (BIC)**
+
+BIC also evaluates model fit while penalizing unnecessary complexity.
+
+Lower AIC or BIC values generally indicate a better balance between fit and complexity when comparing suitable candidate models on the same dataset.
+
+### 9.10 GMM Implementation Using Python
+
+```python
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.mixture import GaussianMixture
+from sklearn.preprocessing import StandardScaler
+
+# Generate dataset
+X, y = make_blobs(
+    n_samples=200,
+    centers=3,
+    random_state=42
+)
+
+# Scale the dataset
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Create GMM model
+model = GaussianMixture(
+    n_components=3,
+    covariance_type="full",
+    random_state=42
+)
+
+# Train the model
+model.fit(X_scaled)
+
+# Predict cluster labels
+labels = model.predict(X_scaled)
+
+# Calculate membership probabilities
+probabilities = model.predict_proba(X_scaled)
+
+print("Cluster Labels:")
+print(labels)
+
+print("Membership Probabilities:")
+print(probabilities[:5])
+
+print("AIC:", model.aic(X_scaled))
+print("BIC:", model.bic(X_scaled))
+
+# Visualize clusters
+plt.scatter(
+    X_scaled[:, 0],
+    X_scaled[:, 1],
+    c=labels,
+    cmap="viridis"
+)
+
+plt.title("Gaussian Mixture Model Clustering")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.show()
+```
+
+---
+
+## 10. Comparison of Clustering Algorithms
+
+| Feature | K-Means | Hierarchical | DBSCAN | GMM |
+|---|---|---|---|---|
+| Approach | Partitioning | Hierarchical | Density-Based | Distribution-Based |
+| Number of Clusters | Required | Can be selected by cutting dendrogram | Not required | Number of components required |
+| Cluster Centre | Centroid | Depends on linkage | No centroid | Gaussian mean |
+| Cluster Shape | Best for compact, roughly spherical groups | Depends on linkage | Can find irregular shapes | Can represent elliptical groups |
+| Outlier Handling | Sensitive | Sensitive | Identifies noise | Depends on distribution fit |
+| Assignment | Hard | Hard | Hard | Probabilistic |
+| Main Advantage | Simple and efficient | Shows cluster hierarchy | Detects noise | Supports soft clustering |
+
+---
+
+## 11. Applications of Clustering
+
+Clustering is used in many real-world domains.
+
+### 11.1 Customer Segmentation
+
+Businesses group customers based on income, purchase frequency, spending patterns and preferences.
+
+This helps companies create targeted marketing strategies.
+
+### 11.2 Document Clustering
+
+Documents, news articles and research papers are grouped according to their content and similarity.
+
+### 11.3 Image Segmentation
+
+Clustering groups pixels with similar colour or intensity values to divide images into meaningful regions.
+
+### 11.4 Fraud and Anomaly Analysis
+
+Clustering can help identify unusual transactions or observations that do not belong to common groups.
+
+However, suspicious clusters or outliers require further investigation before being classified as fraud.
+
+### 11.5 Healthcare Research
+
+Researchers can group patient records according to patterns in available data to support exploratory analysis.
+
+Such groupings are not automatically medical diagnoses.
+
+### 11.6 Recommendation Systems
+
+Users with similar interests or purchasing patterns can be grouped to support recommendation strategies.
+
+### 11.7 Geographic Analysis
+
+Clustering can group locations based on population, geographical coordinates or other regional characteristics.
+
+### 11.8 Biological Data Analysis
+
+Clustering can help identify groups of genes, proteins or biological samples with similar characteristics.
+
+---
+
+# 12. Introduction to Ensemble Learning
+
+## 12.1 What is Ensemble Learning?
+
+Ensemble Learning is a Machine Learning technique that combines the predictions of multiple individual models to produce a final prediction.
+
+Instead of relying on only one model, ensemble learning uses several models and combines their outputs to improve prediction performance.
+
+The individual models are called **Base Learners** or **Weak Learners**, depending on their role and performance.
+
+The final prediction is generated by combining the predictions of these models through techniques such as voting, averaging, bagging, boosting or stacking.
+
+**Example:**
+
+Suppose three classification models predict whether an email is spam.
+
+- Model 1 predicts: Spam.
+- Model 2 predicts: Spam.
+- Model 3 predicts: Not Spam.
+
+Using majority voting, the final prediction becomes Spam.
+
+This combination may produce a more reliable prediction than relying on one model alone.
+
+## 12.2 Need for Ensemble Learning
+
+A single Machine Learning model may suffer from:
+
+1. High variance.
+2. High bias.
+3. Overfitting.
+4. Unstable predictions.
+5. Limited ability to capture complex patterns.
+
+Ensemble learning combines multiple models to address some of these problems.
+
+**Main objectives:**
+
+- Improve prediction accuracy.
+- Reduce model variance.
+- Reduce certain forms of bias.
+- Improve generalization.
+- Increase prediction stability.
+- Combine different learning capabilities.
+
+## 12.3 Important Concepts in Ensemble Learning
+
+**1. Base Learner**
+
+An individual model used as part of an ensemble.
+
+Examples include Decision Trees, Logistic Regression, KNN and Support Vector Machines.
+
+**2. Weak Learner**
+
+A model that performs only slightly better than random guessing for a particular learning problem.
+
+**3. Strong Learner**
+
+A model that achieves better predictive performance by combining multiple learning components.
+
+**4. Model Diversity**
+
+Diversity means that the individual models make different types of errors.
+
+Combining diverse models can be more useful than combining several nearly identical models.
+
+**5. Aggregation**
+
+The process of combining the predictions of individual models into one final prediction.
+
+---
+
+## 13. Types of Ensemble Learning
+
+Ensemble methods are mainly classified into two categories:
+
+1. Homogeneous Ensemble Methods
+2. Heterogeneous Ensemble Methods
+
+### 13.1 Homogeneous Ensemble Methods
+
+Homogeneous ensemble methods combine multiple models of the same algorithm type.
+
+The models may differ in their training data, parameters or random initialization.
+
+**Example:**
+
+A Random Forest combines multiple Decision Trees to produce a final prediction.
+
+Other examples include:
+
+- Bagging with Decision Trees.
+- Boosting with Decision Trees.
+- Multiple Logistic Regression models combined using an aggregation method.
+
+**Characteristics:**
+
+1. Uses the same type of base learning algorithm.
+2. Models may be trained on different subsets of data.
+3. Predictions are combined through voting or averaging.
+4. Can improve stability and predictive performance.
+
+### 13.2 Heterogeneous Ensemble Methods
+
+Heterogeneous ensemble methods combine different types of Machine Learning algorithms.
+
+Each algorithm may learn different patterns from the same dataset.
+
+**Example:**
+
+An ensemble may combine:
+
+- Logistic Regression.
+- Decision Tree.
+- K-Nearest Neighbors.
+- Support Vector Machine.
+
+Their predictions are combined to generate the final output.
+
+**Characteristics:**
+
+1. Uses different types of learning algorithms.
+2. Can capture different patterns in data.
+3. Encourages model diversity.
+4. Requires careful model selection and combination.
+
+### 13.3 Difference Between Homogeneous and Heterogeneous Ensemble
+
+| Feature | Homogeneous Ensemble | Heterogeneous Ensemble |
+|---|---|---|
+| Base Models | Same algorithm type | Different algorithm types |
+| Model Diversity | Through data, parameters or randomness | Through different algorithms and training |
+| Complexity | Often simpler | Can be more complex |
+| Example | Random Forest | Voting Classifier with different algorithms |
+| Main Benefit | Reduces instability and variance | Combines different learning strengths |
+
+---
+
+## 14. Advantages and Limitations of Ensemble Learning
+
+### 14.1 Advantages
+
+1. **Improved Accuracy:** Combining multiple models can improve prediction performance.
+2. **Reduced Variance:** Methods such as bagging can make predictions more stable.
+3. **Better Generalization:** Properly designed ensembles can perform better on unseen data.
+4. **Model Diversity:** Different models can capture different patterns.
+5. **Flexibility:** Can be applied to classification and regression.
+6. **Robust Predictions:** Combining predictions can reduce the effect of individual model errors.
+
+### 14.2 Limitations
+
+1. **Computational Cost:** Training and evaluating multiple models requires more resources.
+2. **Complexity:** Ensembles are often more difficult to understand than individual models.
+3. **Memory Requirements:** Multiple trained models may require additional storage.
+4. **Longer Training Time:** Some ensemble methods train models sequentially.
+5. **Interpretability:** Understanding the final decision may be difficult.
+6. **Overfitting Risk:** Poorly configured ensembles can still overfit.
+7. **Implementation Complexity:** Some methods require careful tuning and validation.
+
+---
+
+# 15. Basic Ensemble Techniques
+
+Basic ensemble techniques combine predictions from multiple models using simple aggregation methods.
+
+The major techniques include:
+
+1. Max Voting.
+2. Averaging.
+3. Weighted Averaging.
+
+## 15.1 Voting
+
+Voting is an ensemble technique mainly used for classification problems.
+
+It combines the predicted classes of multiple models and selects the final class based on their votes or predicted probabilities.
+
+Voting is commonly divided into:
+
+- Hard Voting (Max Voting).
+- Soft Voting.
+
+### 15.1.1 Max Voting (Hard Voting)
+
+Max Voting is a classification technique in which each model predicts a class label.
+
+The class receiving the highest number of votes becomes the final prediction.
+
+**Example:**
+
+Suppose three models classify an email:
+
+| Model | Prediction |
+|---|---|
+| Model 1 | Spam |
+| Model 2 | Spam |
+| Model 3 | Not Spam |
+
+Final Prediction = Spam
+
+This is because Spam receives two votes while Not Spam receives one vote.
+
+**Mathematical Representation:**
+
+\[
+\hat{y}=\operatorname{mode}
+\{h_1(x),h_2(x),...,h_M(x)\}
+\]
+
+Where:
+
+- \(\hat{y}\) = Final predicted class.
+- \(h_i(x)\) = Prediction of model i.
+- M = Number of models.
+- Mode = Most frequently predicted class.
+
+**Advantages:**
+
+1. Simple to implement.
+2. Easy to understand.
+3. Combines predictions from multiple classifiers.
+4. Does not require probability estimates.
+
+**Limitations:**
+
+1. Ignores confidence levels.
+2. Treats every model equally unless weights are introduced.
+3. May produce ties.
+4. Performance depends on the quality and diversity of the models.
+
+### 15.1.2 Soft Voting
+
+Soft Voting combines the predicted class probabilities of multiple classification models.
+
+Instead of counting only class labels, it calculates the average probability for each class and selects the class with the highest combined probability.
+
+**Example:**
+
+Suppose two models predict the probability of an email being spam.
+
+| Model | Spam Probability | Not Spam Probability |
+|---|---:|---:|
+| Model 1 | 0.80 | 0.20 |
+| Model 2 | 0.60 | 0.40 |
+| Average | 0.70 | 0.30 |
+
+The final prediction is Spam because it has the highest average probability.
+
+**Formula:**
+
+\[
+P(c\mid x)=\frac{1}{M}
+\sum_{i=1}^{M}P_i(c\mid x)
+\]
+
+Where:
+
+- M = Number of models.
+- \(P_i(c\mid x)\) = Probability predicted by model i for class c.
+
+**Advantages:**
+
+1. Uses confidence information.
+2. Can provide better results than hard voting when probabilities are informative.
+3. Combines predictions more flexibly.
+
+**Limitations:**
+
+1. Models must support probability prediction.
+2. Poorly calibrated probabilities can affect the result.
+3. Requires additional computation.
+
+## 15.2 Averaging
+
+Averaging is commonly used for regression problems.
+
+Each model predicts a numerical value, and the final prediction is calculated by taking the average of all model outputs.
+
+**Example:**
+
+Suppose three models predict the price of a house:
+
+- Model 1 = ₹40 lakh.
+- Model 2 = ₹42 lakh.
+- Model 3 = ₹44 lakh.
+
+Final Prediction:
+
+\[
+\hat{y}=\frac{40+42+44}{3}
+\]
+
+\[
+\hat{y}=42\text{ lakh}
+\]
+
+**General Formula:**
+
+\[
+\hat{y}=\frac{1}{M}\sum_{i=1}^{M}h_i(x)
+\]
+
+Where:
+
+- M = Number of models.
+- \(h_i(x)\) = Prediction of model i.
+
+**Advantages:**
+
+1. Simple and easy to implement.
+2. Reduces the effect of individual prediction errors in suitable settings.
+3. Useful for regression tasks.
+
+**Limitations:**
+
+1. Treats all models equally.
+2. Poor predictions can affect the final average.
+3. Does not automatically solve systematic bias.
+
+## 15.3 Weighted Averaging
+
+Weighted Averaging is an ensemble technique in which different models are assigned different importance weights.
+
+Models with better expected performance can receive higher weights.
+
+**Example:**
+
+Suppose three models predict a house price:
+
+| Model | Prediction | Weight |
+|---|---:|---:|
+| Model 1 | 40 lakh | 0.50 |
+| Model 2 | 42 lakh | 0.30 |
+| Model 3 | 44 lakh | 0.20 |
+
+Final Prediction:
+
+\[
+\hat{y}=\sum_{i=1}^{M}w_i h_i(x)
+\]
+
+\[
+\hat{y}=0.5(40)+0.3(42)+0.2(44)
+\]
+
+\[
+\hat{y}=41.4\text{ lakh}
+\]
+
+Where:
+
+- \(w_i\) = Weight assigned to model i.
+- \(h_i(x)\) = Prediction of model i.
+
+For a conventional weighted average, the weights are non-negative and sum to one.
+
+\[
+\sum_{i=1}^{M}w_i=1
+\]
+
+**Advantages:**
+
+1. Gives more importance to stronger models.
+2. Allows flexible model combination.
+3. Can improve prediction performance when weights are selected appropriately.
+
+**Limitations:**
+
+1. Selecting suitable weights can be difficult.
+2. Incorrect weights may reduce accuracy.
+3. Requires model evaluation and validation.
+
+### 15.4 Difference Between Max Voting, Averaging and Weighted Averaging
+
+| Feature | Max Voting | Averaging | Weighted Averaging |
+|---|---|---|---|
+| Main Use | Classification | Regression or probabilities | Regression or probabilities |
+| Method | Majority class | Equal average | Weighted average |
+| Model Importance | Usually equal | Equal | Different weights |
+| Input | Class labels | Numerical predictions | Numerical predictions |
+| Output | Most voted class | Average value | Weighted value |
+
+---
+
+## 16. Advanced Ensemble Techniques
+
+Advanced ensemble methods use more structured approaches to train and combine multiple models.
+
+The major techniques are:
+
+1. Bagging.
+2. Random Forest.
+3. Boosting.
+4. Stacking.
+
+---
+
+# 17. Bagging
+
+## 17.1 What is Bagging?
+
+Bagging stands for **Bootstrap Aggregating**.
+
+It is an ensemble learning technique that trains multiple models independently on different bootstrap samples of the original training dataset.
+
+The predictions of these models are then combined using voting or averaging.
+
+Bagging is mainly used to reduce variance and improve model stability.
+
+### 17.2 Bootstrap Sampling
+
+Bootstrap sampling is a statistical technique in which random samples are created from the original dataset with replacement.
+
+Sampling with replacement means the same observation can appear more than once in a bootstrap sample, while some observations may not appear at all.
+
+**Example:**
+
+Original Dataset:
+
+A, B, C, D, E
+
+Possible Bootstrap Samples:
+
+- Sample 1: A, B, B, D, E
+- Sample 2: A, C, C, D, D
+- Sample 3: B, B, C, E, E
+
+Each sample is used to train a separate model.
+
+### 17.3 Working of Bagging
+
+**Step 1: Prepare Training Data**
+
+Start with the original training dataset.
+
+**Step 2: Generate Bootstrap Samples**
+
+Create multiple random samples with replacement.
+
+**Step 3: Train Base Models**
+
+Train an individual model on each bootstrap sample.
+
+The models are generally trained independently and can be trained in parallel.
+
+**Step 4: Generate Predictions**
+
+Each trained model predicts the output for new data.
+
+**Step 5: Aggregate Predictions**
+
+For classification, use majority voting.
+
+For regression, calculate the average prediction.
+
+**Step 6: Produce Final Output**
+
+Return the combined prediction.
+
+### 17.4 Advantages of Bagging
+
+1. Reduces variance.
+2. Improves prediction stability.
+3. Helps reduce overfitting for high-variance models.
+4. Base models can be trained independently.
+5. Supports parallel processing.
+6. Useful for classification and regression.
+
+### 17.5 Limitations of Bagging
+
+1. Requires more memory and computational resources.
+2. Less effective for models with very high bias.
+3. Final models are harder to interpret.
+4. Training multiple models increases storage requirements.
+5. Does not guarantee improved accuracy for every dataset.
+
+### 17.6 Bagging Implementation Using Python
+
+```python
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import BaggingClassifier
+from sklearn.metrics import accuracy_score
+
+# Generate dataset
+X, y = make_classification(
+    n_samples=1000,
+    n_features=10,
+    random_state=42
+)
+
+# Split dataset
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
     test_size=0.2,
-    random_state=42,
-    stratify=y
+    random_state=42
 )
 
-Explanation:
-
-load_iris() loads the Iris dataset.
-
-X contains four input features of the flowers.
-
-y contains three target classes.
-
-train_test_split() divides the data into training and testing sets.
-
-stratify=y maintains class proportions in both sets.
-
-36.3 Implement K-Nearest Neighbors
-
-# Create KNN model
-knn = make_pipeline(
-    StandardScaler(),
-    KNeighborsClassifier(n_neighbors=5)
+# Create Bagging model
+model = BaggingClassifier(
+    estimator=DecisionTreeClassifier(),
+    n_estimators=100,
+    max_samples=1.0,
+    bootstrap=True,
+    random_state=42
 )
 
 # Train model
-knn.fit(X_train, y_train)
+model.fit(X_train, y_train)
 
-# Predict test data
-knn_pred = knn.predict(X_test)
+# Predict output
+y_pred = model.predict(X_test)
 
-# Calculate accuracy
-knn_accuracy = accuracy_score(y_test, knn_pred)
+# Evaluate accuracy
+print("Accuracy:", accuracy_score(y_test, y_pred))
+```
 
-print("KNN Accuracy:", knn_accuracy)
+---
 
-Explanation:
+# 18. Random Forest
 
-StandardScaler() standardizes the input features.
+## 18.1 What is Random Forest?
 
-KNeighborsClassifier(n_neighbors=5) creates a KNN model with five neighbors.
+Random Forest is an ensemble learning algorithm that combines multiple Decision Trees to generate a final prediction.
 
-fit() trains the model using the training dataset.
+It is an extension of the bagging technique.
 
-predict() predicts the classes of testing observations.
+Each Decision Tree is trained using a bootstrap sample of the training dataset.
 
-accuracy_score() calculates the model's accuracy.
+Additionally, Random Forest considers a random subset of features when searching for the best split at each node.
 
-36.4 Implement Linear SVM
+This feature randomness helps reduce similarity between trees and improves the diversity of the ensemble.
 
-# Create Linear SVM model
-linear_svm = make_pipeline(
-    StandardScaler(),
-    LinearSVC(C=1.0, max_iter=10000, random_state=42)
+### 18.2 Working of Random Forest
+
+**Step 1: Bootstrap Sampling**
+
+Create multiple random training datasets from the original dataset using sampling with replacement.
+
+**Step 2: Build Decision Trees**
+
+Train one Decision Tree on each bootstrap sample.
+
+**Step 3: Random Feature Selection**
+
+At each split, consider only a randomly selected subset of available features.
+
+**Step 4: Grow Multiple Trees**
+
+Repeat the process to construct many Decision Trees.
+
+**Step 5: Generate Predictions**
+
+Each tree predicts the output for a new observation.
+
+**Step 6: Combine Predictions**
+
+For classification, the most frequently predicted class is selected.
+
+For regression, the average of tree predictions is calculated.
+
+### 18.3 Example of Random Forest
+
+Suppose five Decision Trees classify whether a customer will purchase a product.
+
+| Decision Tree | Prediction |
+|---|---|
+| Tree 1 | Yes |
+| Tree 2 | Yes |
+| Tree 3 | No |
+| Tree 4 | Yes |
+| Tree 5 | No |
+
+Final Prediction = Yes
+
+Yes receives three votes out of five.
+
+### 18.4 Important Random Forest Parameters
+
+| Parameter | Description |
+|---|---|
+| n_estimators | Number of Decision Trees |
+| max_depth | Maximum depth of each tree |
+| max_features | Number or proportion of features considered at each split |
+| min_samples_split | Minimum samples required to split a node |
+| min_samples_leaf | Minimum samples required in a leaf node |
+| bootstrap | Whether bootstrap samples are used |
+| random_state | Controls randomness for reproducibility |
+| oob_score | Whether out-of-bag evaluation is calculated |
+
+### 18.5 Out-of-Bag (OOB) Evaluation
+
+During bootstrap sampling, some training observations are not selected for a particular tree.
+
+These observations are called Out-of-Bag samples for that tree.
+
+They can be used to estimate model performance without requiring a separate validation dataset for that estimate.
+
+OOB evaluation is available when bootstrap sampling is enabled.
+
+### 18.6 Advantages of Random Forest
+
+1. Usually provides strong performance on many tabular datasets.
+2. Reduces variance compared with an individual Decision Tree.
+3. Handles complex relationships.
+4. Can be used for classification and regression.
+5. Supports feature importance analysis.
+6. Requires relatively little feature scaling.
+7. Can estimate OOB performance.
+
+### 18.7 Limitations of Random Forest
+
+1. Requires more computational resources than a single Decision Tree.
+2. Can require significant memory.
+3. Less interpretable than an individual tree.
+4. Prediction can be slower when many trees are used.
+5. Feature importance measures may be misleading in some situations, especially when features have different characteristics or are strongly correlated.
+
+### 18.8 Random Forest Implementation Using Python
+
+```python
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+# Generate dataset
+X, y = make_classification(
+    n_samples=1000,
+    n_features=10,
+    random_state=42
+)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Create Random Forest model
+model = RandomForestClassifier(
+    n_estimators=100,
+    max_depth=10,
+    random_state=42
 )
 
 # Train model
-linear_svm.fit(X_train, y_train)
+model.fit(X_train, y_train)
 
-# Predict test data
-linear_pred = linear_svm.predict(X_test)
+# Make predictions
+y_pred = model.predict(X_test)
 
-# Calculate accuracy
-linear_accuracy = accuracy_score(y_test, linear_pred)
+# Evaluate model
+print("Accuracy:", accuracy_score(y_test, y_pred))
 
-print("Linear SVM Accuracy:", linear_accuracy)
+print(classification_report(y_test, y_pred))
+```
 
-Explanation:
+---
 
-LinearSVC() creates a linear Support Vector Machine classifier.
+# 19. Boosting
 
-C=1.0 controls the regularization strength.
+## 19.1 What is Boosting?
 
-A finite C allows margin violations, making this a soft-margin linear SVM.
+Boosting is an ensemble learning technique that combines multiple weak learners to create a strong predictive model.
 
-max_iter=10000 sets the maximum number of optimization iterations.
+Unlike bagging, where models are trained independently, boosting generally trains models sequentially.
 
-The pipeline standardizes features before training.
+Each new model attempts to improve the performance of the existing ensemble by focusing on errors or patterns that previous models have not learned well.
 
-36.5 Implement Soft Margin SVM
+The final prediction is generated by combining the contributions of all trained learners.
 
-# Create Soft Margin SVM model
-soft_svm = make_pipeline(
-    StandardScaler(),
-    SVC(kernel="linear", C=1.0)
+### 19.2 Working of Boosting
+
+**Step 1: Initialize the Model**
+
+Start with an initial prediction or a simple weak learner.
+
+**Step 2: Train the First Learner**
+
+Train the first model using the training dataset.
+
+**Step 3: Identify Errors**
+
+Evaluate the predictions and identify incorrectly predicted observations or remaining errors.
+
+**Step 4: Train the Next Learner**
+
+Train another model that focuses on the errors or residual patterns of the current ensemble.
+
+**Step 5: Combine Predictions**
+
+Add the contribution of the new learner to the existing ensemble.
+
+**Step 6: Repeat**
+
+Continue training additional learners until the stopping condition is reached.
+
+**Step 7: Final Prediction**
+
+Combine all learner contributions to produce the final output.
+
+### 19.3 Types of Boosting
+
+Important boosting algorithms include:
+
+1. AdaBoost.
+2. Gradient Boosting.
+
+---
+
+## 20. AdaBoost
+
+### 20.1 What is AdaBoost?
+
+AdaBoost stands for **Adaptive Boosting**.
+
+It is an ensemble learning algorithm that combines multiple weak learners to create a strong classifier.
+
+AdaBoost gives different weights to training observations.
+
+Initially, all training observations receive equal weights. After each learner is trained, incorrectly classified observations receive higher importance so that the next learner focuses more on them.
+
+### 20.2 Working of AdaBoost
+
+**Step 1: Initialize Sample Weights**
+
+Assign equal weights to all training observations.
+
+If the dataset contains N observations:
+
+\[
+w_i=\frac{1}{N}
+\]
+
+**Step 2: Train a Weak Learner**
+
+Train a weak learner using the weighted training data.
+
+A Decision Stump, which is a Decision Tree with one split, is commonly used.
+
+**Step 3: Calculate Weighted Error**
+
+Calculate the total weight of incorrectly classified observations.
+
+\[
+\epsilon_t=\sum_{i=1}^{N}
+w_i I(y_i\neq h_t(x_i))
+\]
+
+Where:
+
+- \(\epsilon_t\) = Weighted classification error.
+- \(w_i\) = Weight of observation i.
+- \(h_t(x_i)\) = Prediction of learner t.
+- \(I\) = Indicator function.
+
+**Step 4: Calculate Learner Weight**
+
+Calculate the importance of the weak learner.
+
+For the standard binary AdaBoost formulation:
+
+\[
+\alpha_t=\frac{1}{2}
+\ln\left(\frac{1-\epsilon_t}{\epsilon_t}\right)
+\]
+
+A learner with lower weighted error receives a higher contribution.
+
+**Step 5: Update Sample Weights**
+
+Increase the importance of incorrectly classified observations and decrease the relative importance of correctly classified observations.
+
+**Step 6: Train Additional Learners**
+
+Repeat the process for the required number of weak learners.
+
+**Step 7: Combine Predictions**
+
+Combine the predictions using weighted voting.
+
+### 20.3 Advantages of AdaBoost
+
+1. Combines multiple weak learners.
+2. Can improve classification performance.
+3. Focuses on incorrectly classified observations.
+4. Relatively simple to understand.
+5. Can work well with simple base estimators.
+
+### 20.4 Limitations of AdaBoost
+
+1. Sensitive to noisy data.
+2. Outliers can receive excessive importance.
+3. Performance depends on the selected weak learner.
+4. Requires careful tuning.
+5. Sequential training limits parallelization across boosting rounds.
+
+### 20.5 AdaBoost Implementation Using Python
+
+```python
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import AdaBoostClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Generate dataset
+X, y = make_classification(
+    n_samples=1000,
+    n_features=10,
+    random_state=42
+)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Create AdaBoost model
+model = AdaBoostClassifier(
+    estimator=DecisionTreeClassifier(max_depth=1),
+    n_estimators=50,
+    learning_rate=1.0,
+    random_state=42
 )
 
 # Train model
-soft_svm.fit(X_train, y_train)
+model.fit(X_train, y_train)
 
-# Predict test data
-soft_pred = soft_svm.predict(X_test)
+# Predict output
+y_pred = model.predict(X_test)
 
-# Calculate accuracy
-soft_accuracy = accuracy_score(y_test, soft_pred)
+# Evaluate performance
+print("Accuracy:", accuracy_score(y_test, y_pred))
+```
 
-print("Soft Margin SVM Accuracy:", soft_accuracy)
+---
 
-Explanation:
+## 21. Gradient Boosting
 
-SVC(kernel="linear") creates an SVM using a linear kernel.
+### 21.1 What is Gradient Boosting?
 
-C=1.0 controls the penalty for margin violations.
+Gradient Boosting is an ensemble learning technique that builds a strong model by combining multiple weak learners sequentially.
 
-The model allows controlled violations rather than requiring perfect separation.
+Each new learner is trained to correct the remaining errors of the current ensemble.
 
-fit() trains the classifier.
+Unlike AdaBoost, which updates observation weights based on classification errors, Gradient Boosting uses the gradient of a selected loss function to determine the direction of improvement.
 
-predict() generates class predictions.
+Decision Trees are commonly used as base learners.
 
-36.6 Implement RBF Kernel SVM
+### 21.2 Important Concepts
 
-# Create RBF Kernel SVM
-rbf_svm = make_pipeline(
-    StandardScaler(),
-    SVC(kernel="rbf", C=1.0, gamma="scale")
+**1. Loss Function**
+
+A loss function measures the difference between actual values and predicted values.
+
+Examples include:
+
+- Mean Squared Error for regression.
+- Log Loss for classification.
+
+**2. Residuals**
+
+Residuals represent the difference between actual and predicted values.
+
+For regression:
+
+\[
+r_i=y_i-\hat{y}_i
+\]
+
+Where:
+
+- \(y_i\) = Actual value.
+- \(\hat{y}_i\) = Predicted value.
+- \(r_i\) = Residual.
+
+**3. Learning Rate**
+
+Learning rate controls how much each new learner contributes to the existing ensemble.
+
+A smaller learning rate generally requires more boosting iterations.
+
+### 21.3 Working of Gradient Boosting
+
+**Step 1: Initialize the Model**
+
+Start with an initial prediction that minimizes the selected loss function.
+
+**Step 2: Calculate Residuals or Pseudo-Residuals**
+
+Calculate the negative gradient of the loss function with respect to the current predictions.
+
+For squared-error regression, these values correspond to the ordinary residuals.
+
+**Step 3: Train a Weak Learner**
+
+Train a Decision Tree to predict the residual or negative gradient values.
+
+**Step 4: Update the Model**
+
+Add the new learner's contribution to the existing model.
+
+\[
+F_m(x)=F_{m-1}(x)+\eta h_m(x)
+\]
+
+Where:
+
+- \(F_m(x)\) = Updated model.
+- \(F_{m-1}(x)\) = Previous model.
+- \(\eta\) = Learning rate.
+- \(h_m(x)\) = New learner.
+
+**Step 5: Repeat**
+
+Calculate updated residuals and train another learner.
+
+**Step 6: Final Prediction**
+
+Combine all learners to generate the final prediction.
+
+### 21.4 Advantages of Gradient Boosting
+
+1. Provides strong predictive performance on many structured datasets.
+2. Supports classification and regression.
+3. Can model complex non-linear relationships.
+4. Uses a loss-function-based optimization approach.
+5. Allows control over model complexity.
+
+### 21.5 Limitations of Gradient Boosting
+
+1. Sequential training can be time-consuming.
+2. Sensitive to hyperparameter selection.
+3. Can overfit when too many complex trees are trained.
+4. Requires careful tuning of learning rate and tree depth.
+5. Less interpretable than a simple model.
+
+### 21.6 Important Gradient Boosting Parameters
+
+| Parameter | Description |
+|---|---|
+| n_estimators | Number of boosting stages |
+| learning_rate | Contribution of each new learner |
+| max_depth | Maximum depth of individual trees |
+| subsample | Fraction of training samples used for each stage |
+| min_samples_split | Minimum samples required to split a node |
+| min_samples_leaf | Minimum samples required in a leaf |
+
+### 21.7 Gradient Boosting Implementation Using Python
+
+```python
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+# Generate dataset
+X, y = make_classification(
+    n_samples=1000,
+    n_features=10,
+    random_state=42
+)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Create Gradient Boosting model
+model = GradientBoostingClassifier(
+    n_estimators=100,
+    learning_rate=0.1,
+    max_depth=3,
+    random_state=42
 )
 
 # Train model
-rbf_svm.fit(X_train, y_train)
+model.fit(X_train, y_train)
 
-# Predict test data
-rbf_pred = rbf_svm.predict(X_test)
+# Predict output
+y_pred = model.predict(X_test)
 
-# Calculate accuracy
-rbf_accuracy = accuracy_score(y_test, rbf_pred)
+# Evaluate model
+print("Accuracy:", accuracy_score(y_test, y_pred))
 
-print("RBF SVM Accuracy:", rbf_accuracy)
+print(classification_report(y_test, y_pred))
+```
 
-Explanation:
+---
 
-kernel="rbf" selects the Gaussian kernel.
+## 22. Stacking
 
-C=1.0 controls the regularization strength.
+### 22.1 What is Stacking?
 
-gamma="scale" automatically calculates a suitable gamma value from the training data.
+Stacking, also known as Stacked Generalization, is an ensemble learning technique that combines multiple different Machine Learning models using another model called a Meta-Learner.
 
-The model can learn nonlinear decision boundaries.
+The base models first generate predictions. These predictions are then used as input features for the meta-learner.
 
-36.7 Implement Polynomial Kernel SVM
+The meta-learner learns how to combine the outputs of the base models to produce the final prediction.
 
-# Create Polynomial Kernel SVM
-poly_svm = make_pipeline(
-    StandardScaler(),
-    SVC(
-        kernel="poly",
-        degree=3,
-        C=1.0,
-        gamma="scale"
-    )
+### 22.2 Components of Stacking
+
+**1. Base Learners**
+
+These are the individual models that make initial predictions.
+
+Examples:
+
+- Logistic Regression.
+- Decision Tree.
+- K-Nearest Neighbors.
+- Support Vector Machine.
+
+**2. Meta-Learner**
+
+The model that receives predictions from the base learners and learns how to combine them.
+
+Common choices include Logistic Regression and other suitable classification or regression models.
+
+### 22.3 Working of Stacking
+
+**Step 1: Select Base Models**
+
+Choose multiple Machine Learning algorithms with different learning characteristics.
+
+**Step 2: Divide Training Data into Folds**
+
+Use cross-validation to divide the training dataset into multiple folds.
+
+**Step 3: Generate Out-of-Fold Predictions**
+
+Train each base model on some folds and predict the fold that was left out.
+
+Repeat this process until every training observation has an out-of-fold prediction.
+
+**Step 4: Create a New Dataset**
+
+Use the out-of-fold predictions from the base models as input features for the meta-learner.
+
+**Step 5: Train the Meta-Learner**
+
+Train the meta-model using these predictions and the original target values.
+
+**Step 6: Refit Base Models**
+
+Train the base models using the complete training dataset.
+
+**Step 7: Final Prediction**
+
+For new data, obtain predictions from the trained base models and pass those predictions to the meta-learner.
+
+The meta-learner generates the final output.
+
+### 22.4 Importance of Out-of-Fold Predictions
+
+The meta-learner must be trained using predictions made on observations that were not used to train the corresponding base model.
+
+Using in-sample predictions can cause data leakage and overfitting.
+
+Cross-validation helps generate suitable out-of-fold predictions.
+
+### 22.5 Advantages of Stacking
+
+1. Combines different types of Machine Learning models.
+2. Learns how to combine individual predictions.
+3. Can improve prediction performance.
+4. Supports classification and regression.
+5. Uses model diversity effectively.
+
+### 22.6 Limitations of Stacking
+
+1. More complex than basic voting.
+2. Requires careful cross-validation.
+3. Training multiple models increases computational cost.
+4. Can overfit if data leakage occurs.
+5. More difficult to interpret and maintain.
+
+### 22.7 Stacking Implementation Using Python
+
+```python
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import StackingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+# Generate dataset
+X, y = make_classification(
+    n_samples=1000,
+    n_features=10,
+    random_state=42
+)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Define base models
+base_models = [
+    ("decision_tree", DecisionTreeClassifier(max_depth=5)),
+    ("knn", KNeighborsClassifier(n_neighbors=5))
+]
+
+# Create Stacking Classifier
+model = StackingClassifier(
+    estimators=base_models,
+    final_estimator=LogisticRegression(),
+    cv=5
 )
 
 # Train model
-poly_svm.fit(X_train, y_train)
+model.fit(X_train, y_train)
 
-# Predict test data
-poly_pred = poly_svm.predict(X_test)
+# Predict output
+y_pred = model.predict(X_test)
 
-# Calculate accuracy
-poly_accuracy = accuracy_score(y_test, poly_pred)
+# Evaluate performance
+print("Accuracy:", accuracy_score(y_test, y_pred))
+```
 
-print("Polynomial SVM Accuracy:", poly_accuracy)
+---
 
-Explanation:
+## 23. Comparison of Bagging, Random Forest, Boosting and Stacking
 
-kernel="poly" selects the Polynomial Kernel.
+| Feature | Bagging | Random Forest | Boosting | Stacking |
+|---|---|---|---|---|
+| Training | Parallel or independent | Parallel or independent | Sequential | Base models followed by meta-model |
+| Base Models | Usually same type | Decision Trees | Usually weak learners | Can be different models |
+| Main Technique | Bootstrap sampling | Bagging and random feature selection | Sequential error correction | Meta-learning |
+| Main Objective | Reduce variance | Reduce variance and tree correlation | Improve predictive performance | Learn the best combination |
+| Prediction Combination | Voting or averaging | Voting or averaging | Weighted or additive combination | Meta-learner |
+| Example | Bagging Classifier | Random Forest | AdaBoost, Gradient Boosting | Stacking Classifier |
 
-degree=3 specifies a third-degree polynomial.
+---
 
-C=1.0 controls regularization.
+## 24. Applications of Ensemble Learning
 
-gamma="scale" automatically determines the kernel coefficient.
+### 24.1 Fraud Detection
 
-36.8 Implement Sigmoid Kernel SVM
+Ensemble models can combine different classifiers to identify unusual financial transactions and suspicious activity.
 
-# Create Sigmoid Kernel SVM
-sigmoid_svm = make_pipeline(
-    StandardScaler(),
-    SVC(
-        kernel="sigmoid",
-        C=1.0,
-        gamma="scale",
-        coef0=0.0
-    )
-)
+### 24.2 Email Spam Detection
 
-# Train model
-sigmoid_svm.fit(X_train, y_train)
+Multiple classification models can work together to identify spam and legitimate emails.
 
-# Predict test data
-sigmoid_pred = sigmoid_svm.predict(X_test)
+### 24.3 Medical Data Analysis
 
-# Calculate accuracy
-sigmoid_accuracy = accuracy_score(y_test, sigmoid_pred)
+Ensemble methods can combine predictions from different models to support analysis of medical datasets. Their outputs require appropriate clinical validation before being used in medical decisions.
 
-print("Sigmoid SVM Accuracy:", sigmoid_accuracy)
+### 24.4 Financial Prediction
 
-Explanation:
+Ensemble learning can be used for credit-risk modelling, default prediction and financial forecasting.
 
-kernel="sigmoid" selects the Sigmoid Kernel.
+### 24.5 Customer Behaviour Prediction
 
-gamma="scale" automatically calculates the kernel coefficient.
+Businesses can combine multiple models to predict purchasing behaviour, customer retention and customer response.
 
-coef0=0.0 specifies the independent kernel coefficient.
+### 24.6 Image Classification
 
-The model learns classification patterns using the sigmoid similarity function.
+Ensemble methods can combine predictions from different image classification models to improve recognition performance.
 
-36.9 Compare Model Performance
+### 24.7 Natural Language Processing
 
-# Store model accuracies
-results = {
-    "KNN": knn_accuracy,
-    "Linear SVM": linear_accuracy,
-    "Soft Margin SVM": soft_accuracy,
-    "RBF SVM": rbf_accuracy,
-    "Polynomial SVM": poly_accuracy,
-    "Sigmoid SVM": sigmoid_accuracy
-}
+Ensemble learning can combine text classification models for sentiment analysis, spam detection and document categorization.
 
-# Display results
-for model_name, accuracy in results.items():
-    print(model_name, ":", accuracy)
+### 24.8 Weather and Demand Forecasting
 
-Explanation:
+Multiple predictive models can be combined to improve forecasting of weather conditions, energy demand and product requirements.
 
-The dictionary stores the accuracy of each classification model.
+---
 
-The loop displays the performance of all models.
+## 25. Choosing the Appropriate Clustering or Ensemble Technique
 
-The comparison helps identify which algorithm performs better on the selected testing dataset.
+Different algorithms are suitable for different types of problems.
 
-36.10 Generate Classification Report
+| Requirement | Suitable Technique |
+|---|---|
+| Divide data into a fixed number of groups | K-Means |
+| Use actual data points as cluster centres | K-Medoids |
+| Understand hierarchical relationships | Hierarchical Clustering |
+| Detect irregularly shaped dense groups | DBSCAN |
+| Identify probability-based cluster membership | Gaussian Mixture Model |
+| Reduce variance using multiple independent models | Bagging |
+| Combine multiple Decision Trees | Random Forest |
+| Improve predictions sequentially | Boosting |
+| Combine different models using a learned strategy | Stacking |
+| Combine class predictions using votes | Voting |
+| Combine numerical predictions | Averaging |
 
-# Display classification report for RBF SVM
-print(
-    classification_report(
-        y_test,
-        rbf_pred,
-        target_names=iris.target_names
-    )
-)
+### Practical Considerations
 
-Explanation:
+Before selecting an algorithm, consider:
 
-The classification report provides:
+1. Dataset size.
+2. Number of features.
+3. Presence of noise and outliers.
+4. Feature types and scaling requirements.
+5. Expected cluster shapes.
+6. Computational resources.
+7. Model interpretability.
+8. Evaluation requirements.
 
-Precision for each class.
+---
 
-Recall for each class.
+## 26. Evaluation of Clustering and Ensemble Models
 
-F1-Score for each class.
+### 26.1 Clustering Evaluation
 
-Support for each class.
+Clustering does not normally have predefined labels. Therefore, evaluation often uses internal clustering metrics.
 
-Macro average.
+**1. Silhouette Score**
 
-Weighted average.
+Measures how well data points fit within their assigned clusters compared with other clusters.
 
-36.11 Display Confusion Matrix
+Higher values generally indicate better-separated and more compact clusters.
 
-# Generate confusion matrix
-cm = confusion_matrix(y_test, rbf_pred)
+**2. Davies-Bouldin Index**
 
-print("Confusion Matrix:")
-print(cm)
+Measures the average similarity between each cluster and its most similar cluster.
 
-Explanation:
+Lower values generally indicate better clustering.
 
-The confusion matrix compares actual and predicted class labels and helps identify the types of classification errors made by the RBF SVM model.
+**3. Calinski-Harabasz Index**
 
-36.12 Expected Output
+Compares between-cluster dispersion with within-cluster dispersion.
 
-The program displays:
+Higher values generally indicate better-separated clusters.
 
-KNN model accuracy.
+When actual labels are available for evaluation, external metrics such as Adjusted Rand Index (ARI) and Normalized Mutual Information (NMI) can also be used.
 
-Linear SVM accuracy.
+### 26.2 Ensemble Model Evaluation
 
-Soft Margin SVM accuracy.
+For classification tasks, common evaluation metrics include:
 
-RBF Kernel SVM accuracy.
+- Accuracy.
+- Precision.
+- Recall.
+- F1-Score.
+- Confusion Matrix.
+- ROC-AUC.
 
-Polynomial Kernel SVM accuracy.
+For regression tasks, common evaluation metrics include:
 
-Sigmoid Kernel SVM accuracy.
+- Mean Absolute Error (MAE).
+- Mean Squared Error (MSE).
+- Root Mean Squared Error (RMSE).
+- R-Squared Score.
 
-A comparison of all model accuracies.
+The selected evaluation metric should match the problem and the consequences of different prediction errors.
 
-A detailed classification report.
+---
 
-A confusion matrix.
+## 27. Important Differences: Clustering and Classification
 
-Note: Exact results depend on the dataset split, model parameters, and software version. Different algorithms may perform differently on the same dataset.
+| Feature | Clustering | Classification |
+|---|---|---|
+| Learning Type | Unsupervised | Supervised |
+| Training Data | Unlabelled | Labelled |
+| Objective | Discover groups | Predict predefined classes |
+| Output | Cluster assignments | Class labels |
+| Example | Customer segmentation | Spam detection |
+| Algorithms | K-Means, DBSCAN, GMM | KNN, SVM, Decision Tree |
 
-37. Summary
+---
 
-Classification algorithms predict predefined categories using labelled training data.
+## 28. Summary
 
-K-Nearest Neighbors classifies a new observation using the majority class among its nearest neighbors.
+Unsupervised Learning discovers hidden patterns and structures in unlabelled datasets. Clustering is one of its most important techniques and groups similar data points together.
 
-KNN uses distance measures such as Euclidean and Manhattan Distance.
+The major clustering approaches include:
 
-Support Vector Machine separates classes using an optimal decision boundary called a hyperplane.
+- **Hierarchical Clustering:** Creates a hierarchy of clusters using agglomerative or divisive methods.
+- **K-Means:** Divides data into a predefined number of clusters using centroids.
+- **K-Medoids:** Uses actual data points as representative cluster centres.
+- **DBSCAN:** Identifies dense regions and detects noise points.
+- **Gaussian Mixture Model:** Uses probability distributions to perform soft clustering.
 
-Support vectors are the observations closest to the decision boundary.
+Ensemble Learning combines multiple Machine Learning models to improve prediction performance and stability.
 
-Linear SVM uses a linear hyperplane to separate classes.
+Its important techniques include:
 
-Soft Margin SVM allows controlled margin violations using slack variables.
+- **Voting:** Combines classification predictions through majority voting or probability aggregation.
+- **Averaging:** Combines numerical predictions.
+- **Bagging:** Trains models independently on bootstrap samples.
+- **Random Forest:** Combines multiple Decision Trees using bootstrap sampling and random feature selection.
+- **AdaBoost:** Focuses on incorrectly classified observations by updating sample weights.
+- **Gradient Boosting:** Builds models sequentially using gradients of a loss function.
+- **Stacking:** Uses a meta-learner to combine predictions from multiple base models.
 
-The C parameter controls the trade-off between margin size and classification errors.
+Both unsupervised learning and ensemble learning are important areas of Machine Learning. Unsupervised learning helps discover meaningful patterns in data, while ensemble learning combines multiple predictive models to produce more reliable results.
 
-Kernel functions help SVM model nonlinear relationships.
+---
 
-RBF Kernel measures similarity using squared Euclidean distance.
+## 29. Quick Revision Table
 
-Polynomial Kernel models polynomial relationships between features.
+| Concept | Key Point |
+|---|---|
+| Unsupervised Learning | Learns from unlabelled data |
+| Clustering | Groups similar data points |
+| Hierarchical Clustering | Creates a tree-like cluster structure |
+| Agglomerative | Bottom-up approach |
+| Divisive | Top-down approach |
+| Dendrogram | Visual representation of hierarchical clusters |
+| K-Means | Uses centroids |
+| WCSS | Measures within-cluster squared distances |
+| Elbow Method | Helps estimate K using WCSS |
+| Silhouette Method | Evaluates cluster cohesion and separation |
+| K-Medoids | Uses actual data points as centres |
+| DBSCAN | Uses density to identify clusters |
+| Core Point | Has sufficient neighbours |
+| Border Point | Lies within the neighbourhood of a core point |
+| Noise Point | Does not belong to an identified cluster |
+| GMM | Uses Gaussian probability distributions |
+| EM Algorithm | Alternates between E-step and M-step |
+| Ensemble Learning | Combines multiple models |
+| Homogeneous Ensemble | Uses the same model type |
+| Heterogeneous Ensemble | Uses different model types |
+| Max Voting | Selects the majority-predicted class |
+| Averaging | Calculates the mean of predictions |
+| Weighted Averaging | Assigns different weights to predictions |
+| Bagging | Uses bootstrap samples |
+| Random Forest | Combines multiple randomized Decision Trees |
+| Boosting | Trains models sequentially |
+| AdaBoost | Increases importance of misclassified samples |
+| Gradient Boosting | Uses loss-function gradients |
+| Stacking | Uses a meta-learner to combine model predictions |
 
-Sigmoid Kernel uses the hyperbolic tangent function.
+---
 
-Scikit-learn provides implementations of KNN and different SVM models.
+## 30. Important Formulas
 
+**1. Euclidean Distance**
+
+\[
+d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
+\]
+
+**2. K-Means WCSS**
+
+\[
+WCSS=\sum_{j=1}^{K}\sum_{x_i\in C_j}
+\|x_i-\mu_j\|^2
+\]
+
+**3. K-Means Centroid**
+
+\[
+\mu_j=\frac{1}{|C_j|}
+\sum_{x_i\in C_j}x_i
+\]
+
+**4. Silhouette Coefficient**
+
+\[
+s=\frac{b-a}{\max(a,b)}
+\]
+
+**5. Gaussian Mixture Model**
+
+\[
+p(x)=\sum_{k=1}^{K}\pi_k
+\mathcal{N}(x\mid\mu_k,\Sigma_k)
+\]
+
+**6. Average Prediction**
+
+\[
+\hat{y}=\frac{1}{M}\sum_{i=1}^{M}h_i(x)
+\]
+
+**7. Weighted Average**
+
+\[
+\hat{y}=\sum_{i=1}^{M}w_i h_i(x)
+\]
+
+**8. AdaBoost Learner Weight**
+
+\[
+\alpha_t=\frac{1}{2}
+\ln\left(\frac{1-\epsilon_t}{\epsilon_t}\right)
+\]
+
+**9. Gradient Boosting Update**
+
+\[
+F_m(x)=F_{m-1}(x)+\eta h_m(x)
+\]
+
+**10. Regression Residual**
+
+\[
+r_i=y_i-\hat{y}_i
+\]
