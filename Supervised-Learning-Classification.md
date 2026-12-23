@@ -61,7 +61,7 @@ Classification follows a sequence of steps:
 A classification model learns a mapping between input features and class labels.
 
 \[
-f:X\rightarrow Y
+f:X --> Y
 \]
 
 Where:
