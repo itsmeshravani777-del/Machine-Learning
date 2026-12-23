@@ -161,46 +161,22 @@ There is no clear linear relationship between the two variables.
 
 Example: A person's shoe size and their examination marks generally have no meaningful linear relationship.
 
-Difference Between Regression and Correlation
+### Difference Between Regression and Correlation
 
-Regression
+| Regression | Correlation |
+|---|---|
+| Used to predict one variable based on other variables. | Used to measure the relationship between variables. |
+| Identifies a mathematical relationship between variables. | Measures the strength and direction of association. |
+| Distinguishes between dependent and independent variables. | Treats both variables symmetrically. |
+| Regression coefficients depend on the units of measurement. | Correlation coefficient is unit-free. |
+| Used for prediction and forecasting. | Used for studying associations. |
+| Regression equations can be used to estimate outputs. | Correlation alone does not provide a prediction equation. |
 
-Correlation
+### Important Points
 
-Used to predict one variable based on other variables.
-
-Used to measure the relationship between variables.
-
-Identifies a mathematical relationship between variables.
-
-Measures the strength and direction of association.
-
-Distinguishes between dependent and independent variables.
-
-Treats both variables symmetrically.
-
-Regression coefficients depend on the units of measurement.
-
-Correlation coefficient is unit-free.
-
-Used for prediction and forecasting.
-
-Used for studying associations.
-
-Regression equations can be used to estimate outputs.
-
-Correlation alone does not provide a prediction equation.
-
-Important Points
-
-Correlation does not imply causation.
-
-A strong correlation does not prove that one variable causes changes in another.
-
-Regression can be used for prediction, but a regression relationship alone does not establish causation.
-
-Both techniques are useful for understanding relationships in data.
-
+1. **Correlation does not imply causation.** A strong correlation does not prove that one variable causes changes in another.
+2. **Regression is useful for prediction**, but a regression relationship alone does not establish causation.
+3. Both techniques are useful for understanding relationships in data.
 4. Types of Regression
 
 Regression can be classified based on the number of variables, the mathematical relationship, and the number of input features.
